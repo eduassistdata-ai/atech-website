@@ -17,10 +17,19 @@ import { MobileStickyBar } from "./MobileStickyBar";
 export function AtechPageClient() {
   const [selectedPlan, setSelectedPlan] = useState("");
   const [selectedIndustry, setSelectedIndustry] = useState("");
+  const [selectedFeatures, setSelectedFeatures] = useState<string[]>([]);
 
   function handleSelectBlueprint(bp: SmeBlueprint) {
     setSelectedIndustry(bp.industryOption);
     setSelectedPlan(`First Website From Scratch — ${bp.label}`);
+  }
+
+  function handleToggleFeature(featureName: string) {
+    setSelectedFeatures((prev) =>
+      prev.includes(featureName)
+        ? prev.filter((item) => item !== featureName)
+        : [...prev, featureName]
+    );
   }
 
   return (
@@ -38,6 +47,8 @@ export function AtechPageClient() {
         <NoWebsiteBlueprintSection onSelectBlueprint={handleSelectBlueprint} />
         <ImproveAndGeoSection />
         <PricingSection
+          selectedFeatures={selectedFeatures}
+          onToggleFeature={handleToggleFeature}
           onSelectPlan={(planLabel) => {
             setSelectedIndustry("");
             setSelectedPlan(planLabel);
@@ -47,6 +58,8 @@ export function AtechPageClient() {
         <InquiryFormSection
           selectedPlan={selectedPlan}
           selectedIndustry={selectedIndustry}
+          selectedFeatures={selectedFeatures}
+          onToggleFeature={handleToggleFeature}
           onClearSelection={() => {
             setSelectedPlan("");
             setSelectedIndustry("");

@@ -376,6 +376,9 @@ export interface BuildPlan {
   id: string;
   name: string;
   badge?: string;
+  bestFor: string;
+  launchTime: string;
+  roiNote: string;
   usdPrice: number;
   suffix?: string;
   subtitle: string;
@@ -388,50 +391,143 @@ export const ONE_TIME_PLANS: BuildPlan[] = [
   {
     id: "starter-launch",
     name: "Starter Storefront",
+    bestFor: "First-Time Websites & Solo Shops",
+    launchTime: "5–7 Days",
+    roiNote: "Pays for itself with your first few direct orders or local calls",
     usdPrice: 499,
     subtitle: "Perfect for bakeries, cafés & SMEs launching their very first professional website fast.",
     features: [
       "Custom mobile-first website designed from scratch for your brand",
       "Full menu or services showcase with HD photography layout",
-      "Direct Instagram DM, click-to-call & inquiry form funnel",
-      "Google Maps, opening hours & verified review section",
+      "Direct zero-commission order, click-to-call & inquiry form funnel",
+      "Google Maps directions, opening hours & verified review section",
       "Core Google Local SEO keywords (sitemap, metadata & schema)",
-      "Fast launch in 5–7 business days",
+      "Custom domain connection & fast global SSL hosting setup",
     ],
-    ctaLabel: "Choose Starter Launch",
+    ctaLabel: "Choose Starter Storefront",
   },
   {
     id: "growth-geo-pro",
     name: "Growth & GEO Pro",
     badge: "Most Popular for SMEs",
+    bestFor: "Bakeries, Takeaways & Growing SMEs",
+    launchTime: "7–10 Days",
+    roiNote: "Built to save $1,000+/mo in app commissions & rank locally",
     usdPrice: 999,
     popular: true,
     subtitle: "Our complete bakery & SME growth system — built like Moe's Doughs & On The Dough.",
     features: [
-      "Multi-section or multi-page custom website architecture",
-      "Interactive Order, Custom Builder, or Catering Quote flow",
+      "Multi-section or multi-page bespoke storefront architecture",
+      "Interactive Custom Builder (Box / Pizza / Meal) or Catering Quote flow",
       "Full Google Local SEO + AI Search (GEO) with llms.txt & JSON-LD",
-      "Suburb & neighborhood Google keyword targeting across your area",
-      "Zero-commission direct ordering & lead capture setup",
-      "Custom domain connection, SSL & sub-second speed optimization",
+      "Suburb & neighborhood Google keyword targeting across your city",
+      "Zero-commission direct pickup, pre-order & lead capture funnel",
+      "Google Reviews showcase, custom domain & sub-second Core Web Vitals",
     ],
     ctaLabel: "Choose Growth & GEO Pro",
   },
   {
     id: "sme-digital-suite",
     name: "Complete SME Suite",
+    bestFor: "Established Shops & Multi-Location Brands",
+    launchTime: "10–14 Days",
+    roiNote: "Full city-wide Google SEO & AI Search authority engine",
     usdPrice: 1750,
     suffix: "+",
-    subtitle: "For established shops, multi-location brands & SMEs wanting full local market authority.",
+    subtitle: "For established shops, multi-location brands & SMEs wanting full local market dominance.",
     features: [
       "Everything in Growth & GEO Pro",
       "10–20 E-E-A-T Google SEO & GEO local authority articles/guides",
-      "Bespoke calculators, booking workflows, or admin order views",
-      "Conversion tracking & Google Analytics / Vercel analytics setup",
-      "Priority build schedule & dedicated launch strategy session",
-      "Tailored integrations (email, webhooks, POS/order links)",
+      "Bespoke calculators, booking workflows, or staff order views",
+      "Conversion tracking & Google / Vercel analytics setup",
+      "Priority build schedule & dedicated launch strategy review",
+      "Tailored integrations (email alerts, webhooks, POS/order links)",
     ],
-    ctaLabel: "Request Custom Quote",
+    ctaLabel: "Request Complete Suite",
+  },
+];
+
+export interface OptionalFeature {
+  id: string;
+  name: string;
+  category: string;
+  usdAddon: number | null; // null = Included or Custom Quote
+  tierNote: string;
+  description: string;
+}
+
+export const OPTIONAL_FEATURES: OptionalFeature[] = [
+  {
+    id: "custom-builder",
+    name: "Custom Box / Pizza / Product Builder",
+    category: "Higher Order Value",
+    usdAddon: 199,
+    tierNote: "Included in Growth Pro+",
+    description:
+      "Interactive pick-your-own dozen box, custom pizza builder, or service configurator that raises average order size.",
+  },
+  {
+    id: "catering-calculator",
+    name: "Corporate & Party Catering Calculator",
+    category: "High-Ticket B2B",
+    usdAddon: 199,
+    tierNote: "Included in Growth Pro+",
+    description:
+      "Instant guest-count package builder for office lunches, weddings, schools & parties ($200–$2,000+ orders).",
+  },
+  {
+    id: "direct-ordering",
+    name: "Zero-Commission Direct Ordering Flow",
+    category: "Save 25–35% Fees",
+    usdAddon: null,
+    tierNote: "Included in All Plans",
+    description:
+      "Itemized pickup, pre-order & catering request funnel with zero UberEats/DoorDash middleman commissions.",
+  },
+  {
+    id: "seo-geo-guides",
+    name: "10–20 Local Google SEO & GEO Guides",
+    category: "Free Organic Traffic",
+    usdAddon: 349,
+    tierNote: "Included in Complete Suite",
+    description:
+      "Hyper-local suburb articles & FAQ hubs that rank on Google Maps/Search and get cited by ChatGPT & Gemini.",
+  },
+  {
+    id: "booking-calendar",
+    name: "Table Reservations & Appointment Booking",
+    category: "Hands-Free Bookings",
+    usdAddon: 149,
+    tierNote: "Optional Power Add-On",
+    description:
+      "Direct table reservation, cake consultation, or clinic/salon appointment scheduling right inside your site.",
+  },
+  {
+    id: "multi-location",
+    name: "Multi-Location or Bilingual Pages",
+    category: "Expand Your Reach",
+    usdAddon: 249,
+    tierNote: "Optional Power Add-On",
+    description:
+      "Dedicated suburb store pages for multiple locations or bilingual menus tailored to your local community.",
+  },
+  {
+    id: "google-reviews-sync",
+    name: "Google Business & 5-Star Reviews Wall",
+    category: "Instant Local Trust",
+    usdAddon: 129,
+    tierNote: "Included in Growth Pro+",
+    description:
+      "Curated Google Maps reviews showcase, dietary/halal/cert badges & direct Google review collection link.",
+  },
+  {
+    id: "domain-analytics",
+    name: "Domain, Business Email & Lead Analytics",
+    category: "Full Brand Setup",
+    usdAddon: 99,
+    tierNote: "Included in Growth Pro+",
+    description:
+      "We connect your custom .com/.com.au domain, set up DNS/SSL, branded email routing & visitor analytics.",
   },
 ];
 

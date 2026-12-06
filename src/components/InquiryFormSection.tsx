@@ -7,13 +7,16 @@ import {
   ClipboardCheck,
   Clock,
   Copy,
+  Layers,
+  Lock,
   MessageSquare,
+  Plus,
   Send,
   ShieldCheck,
   Sparkles,
   Users,
 } from "lucide-react";
-import { ATECH_BRAND } from "@/data/atech";
+import { ATECH_BRAND, OPTIONAL_FEATURES } from "@/data/atech";
 
 type IntentType =
   | "Edit My Preview Site (Add / Remove / Change)"
@@ -35,29 +38,42 @@ const INTENT_OPTIONS: { value: IntentType; shortLabel: string }[] = [
   },
 ];
 
+const WEBSITE_STATUS_OPTIONS = [
+  "I received a preview site from ATECH",
+  "I don't have a website yet (starting from zero)",
+  "I have an existing website that needs an upgrade",
+];
+
 export function InquiryFormSection({
   selectedPlan,
   selectedIndustry,
+  selectedFeatures,
+  onToggleFeature,
   onClearSelection,
 }: {
   selectedPlan: string;
   selectedIndustry: string;
+  selectedFeatures: string[];
+  onToggleFeature: (featureName: string) => void;
   onClearSelection: () => void;
 }) {
   const [intent, setIntent] = useState<IntentType>(
     "Edit My Preview Site (Add / Remove / Change)"
   );
+  const [websiteStatus, setWebsiteStatus] = useState(WEBSITE_STATUS_OPTIONS[0]);
   const [name, setName] = useState("");
   const [businessName, setBusinessName] = useState("");
+  const [businessUrl, setBusinessUrl] = useState("");
   const [country, setCountry] = useState("Australia");
   const [customIndustry, setCustomIndustry] = useState(
     "Bakery / Donut / Pastry Shop"
   );
   const [contactInfo, setContactInfo] = useState("");
   const [customPlanInterest, setCustomPlanInterest] = useState(
-    "One-Time Build + Monthly Care Subscription"
+    "Growth & GEO Pro + Monthly Care Subscription"
   );
   const [message, setMessage] = useState("");
+  const [companyFax, setCompanyFax] = useState(""); // Honeypot
 
   const activeIntent: IntentType =
     selectedPlan || selectedIndustry
@@ -76,11 +92,16 @@ export function InquiryFormSection({
     return [
       `Built by ATECH Request [${refId}]`,
       `Request: ${activeIntent}`,
+      `Website Status: ${websiteStatus}`,
       `Name: ${name.trim()}`,
       `Business: ${businessName.trim()} (${industry})`,
+      businessUrl.trim() ? `Social / Current Site: ${businessUrl.trim()}` : null,
       `Country: ${country}`,
       contactInfo.trim() ? `Reply Contact: ${contactInfo.trim()}` : null,
       `Plan Interest: ${planInterest}`,
+      selectedFeatures.length > 0
+        ? `Requested Features: ${selectedFeatures.join(", ")}`
+        : null,
       `Details / Changes: ${message.trim()}`,
     ]
       .filter(Boolean)
@@ -101,9 +122,14 @@ export function InquiryFormSection({
     e.preventDefault();
     setError(null);
 
-    if (!name.trim() || !businessName.trim() || !message.trim()) {
+    if (
+      !name.trim() ||
+      !businessName.trim() ||
+      !contactInfo.trim() ||
+      !message.trim()
+    ) {
       setError(
-        "Please enter your name, business name, and what you'd like to ask, add, edit, or build."
+        "Please enter your name, business name, best contact info, and your request or question."
       );
       return;
     }
@@ -115,31 +141,35 @@ export function InquiryFormSection({
           ? new URLSearchParams(window.location.search).get("client")?.trim() ||
             "Direct"
           : "Direct";
+
       const res = await fetch("/api/inquiry", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           intent: activeIntent,
+          websiteStatus,
           name,
           businessName,
+          businessUrl,
           country,
           industry,
           contactInfo,
           planInterest,
+          selectedFeatures,
           message,
           referralClient: referralFromUrl,
+          companyFax,
         }),
       });
       const data = await res.json();
       if (!res.ok || !data.ok) {
-        throw new Error(data.error || "Could not submit request.");
+        throw new Error(data.error || "Could not submit your request.");
       }
 
       const refId = data.referenceId || "ATECH";
       const summaryText = buildSummaryText(refId);
       setFormattedSummary(summaryText);
       setSubmittedRef(refId);
-      await handleCopy(summaryText);
     } catch (err) {
       setError(
         err instanceof Error
@@ -169,30 +199,28 @@ export function InquiryFormSection({
             </h2>
             <p className="mt-2.5 text-sm leading-relaxed text-[#0C0D10]/70 sm:text-base">
               Want to add or remove items on your preview site, start your very
-              first SME website from scratch, or ask a question? Submit below
-              and our builders will follow up directly with you.
+              first SME website from scratch, or ask about pricing and custom
+              features? Submit below and your query goes straight to our team
+              inbox.
             </p>
 
             {submittedRef ? (
-              <div className="mt-7 rounded-3xl border-2 border-emerald-600/30 bg-white p-6 shadow-lg sm:p-8">
+              <div className="mt-7 rounded-3xl border-2 border-emerald-600/35 bg-white p-6 shadow-lg sm:p-8">
                 <div className="flex items-start gap-3">
                   <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-emerald-100 text-emerald-700">
                     <CheckCircle2 className="h-6 w-6" />
                   </div>
                   <div>
                     <p className="text-xs font-bold tracking-wider text-emerald-700 uppercase">
-                      Received by Our Team • Ref {submittedRef}
+                      Delivered to Our Team • Ref {submittedRef}
                     </p>
                     <h3 className="mt-1 font-serif text-2xl font-bold text-[#0C0D10]">
-                      Thanks, {name.trim()}! Our Team Has Your Request.
+                      Thanks, {name.trim()}! Your Message Has Been Sent.
                     </h3>
                     <p className="mt-1.5 text-sm text-[#0C0D10]/75">
-                      We&apos;ve logged your details and{" "}
-                      {copied
-                        ? "copied a clean summary to your clipboard"
-                        : "prepared your summary below"}
-                      . If our team already messaged you in DM, you can also
-                      paste this summary right in that chat for instant pairing.
+                      Our builders have received your details and will reply
+                      directly to <strong>{contactInfo.trim()}</strong>. Keep
+                      your reference summary below for your records.
                     </p>
                   </div>
                 </div>
@@ -200,7 +228,7 @@ export function InquiryFormSection({
                 <div className="mt-5 rounded-2xl border border-[#0C0D10]/10 bg-[#FAF7F2] p-4">
                   <div className="mb-2 flex items-center justify-between">
                     <span className="text-[11px] font-bold tracking-wider text-[#0C0D10]/60 uppercase">
-                      Your Request Summary
+                      Your Sent Request Summary
                     </span>
                     <button
                       type="button"
@@ -251,10 +279,24 @@ export function InquiryFormSection({
                 onSubmit={handleSubmit}
                 className="mt-7 rounded-3xl border border-[#0C0D10]/12 bg-white p-6 shadow-[0_20px_50px_rgba(12,13,16,0.06)] sm:p-8"
               >
-                {/* Intent Selector Chips */}
+                {/* Hidden Honeypot for Spam Protection */}
+                <div className="hidden" aria-hidden="true">
+                  <label htmlFor="atech-fax">Company Fax</label>
+                  <input
+                    id="atech-fax"
+                    name="companyFax"
+                    type="text"
+                    tabIndex={-1}
+                    autoComplete="off"
+                    value={companyFax}
+                    onChange={(e) => setCompanyFax(e.target.value)}
+                  />
+                </div>
+
+                {/* Step 1: Intent Selector Chips */}
                 <div>
                   <label className="block text-xs font-bold tracking-wider text-[#0C0D10]/70 uppercase">
-                    How Can Our Team Help You Today?
+                    1. How Can Our Team Help You Today?
                   </label>
                   <div className="mt-2.5 grid gap-2 sm:grid-cols-3">
                     {INTENT_OPTIONS.map((opt) => {
@@ -280,6 +322,27 @@ export function InquiryFormSection({
                   </div>
                 </div>
 
+                {/* Step 2: Current Website Status */}
+                <div className="mt-5">
+                  <label
+                    htmlFor="atech-status"
+                    className="block text-xs font-bold tracking-wider text-[#0C0D10]/70 uppercase"
+                  >
+                    2. Where Are You Starting From?
+                  </label>
+                  <select
+                    id="atech-status"
+                    value={websiteStatus}
+                    onChange={(e) => setWebsiteStatus(e.target.value)}
+                    className="mt-1.5 w-full rounded-xl border border-[#0C0D10]/15 bg-[#FAF7F2] px-3.5 py-2.5 text-sm font-medium text-[#0C0D10] outline-none transition focus:border-[#0C0D10] focus:bg-white"
+                  >
+                    {WEBSITE_STATUS_OPTIONS.map((status) => (
+                      <option key={status}>{status}</option>
+                    ))}
+                  </select>
+                </div>
+
+                {/* Business & Contact Details */}
                 <div className="mt-5 grid gap-4 sm:grid-cols-2">
                   <div>
                     <label
@@ -372,7 +435,7 @@ export function InquiryFormSection({
                       htmlFor="atech-contact"
                       className="block text-xs font-bold text-[#0C0D10]/80"
                     >
-                      Best Way to Reach You (Email, Phone or Handle) *
+                      Best Way to Reach You (Email, Phone or WhatsApp) *
                     </label>
                     <input
                       id="atech-contact"
@@ -380,31 +443,89 @@ export function InquiryFormSection({
                       required
                       value={contactInfo}
                       onChange={(e) => setContactInfo(e.target.value)}
-                      placeholder="owner@yourbakery.com or +61 / @yourshop"
+                      placeholder="owner@yourbakery.com or +61 4..."
                       className="mt-1.5 w-full rounded-xl border border-[#0C0D10]/15 bg-[#FAF7F2] px-3.5 py-2.5 text-sm text-[#0C0D10] outline-none transition focus:border-[#0C0D10] focus:bg-white"
                     />
                   </div>
                   <div>
                     <label
-                      htmlFor="atech-plan"
+                      htmlFor="atech-url"
                       className="block text-xs font-bold text-[#0C0D10]/80"
                     >
-                      Interested In
+                      Current Website or Social Link (Optional)
                     </label>
                     <input
-                      id="atech-plan"
+                      id="atech-url"
                       type="text"
-                      value={planInterest}
-                      onChange={(e) => {
-                        onClearSelection();
-                        setCustomPlanInterest(e.target.value);
-                      }}
+                      value={businessUrl}
+                      onChange={(e) => setBusinessUrl(e.target.value)}
+                      placeholder="e.g., yourshop.com or @yourbakery"
                       className="mt-1.5 w-full rounded-xl border border-[#0C0D10]/15 bg-[#FAF7F2] px-3.5 py-2.5 text-sm text-[#0C0D10] outline-none transition focus:border-[#0C0D10] focus:bg-white"
                     />
                   </div>
                 </div>
 
+                {/* Selected Package */}
                 <div className="mt-4">
+                  <label
+                    htmlFor="atech-plan"
+                    className="block text-xs font-bold text-[#0C0D10]/80"
+                  >
+                    Package / Plan Interest
+                  </label>
+                  <input
+                    id="atech-plan"
+                    type="text"
+                    value={planInterest}
+                    onChange={(e) => {
+                      onClearSelection();
+                      setCustomPlanInterest(e.target.value);
+                    }}
+                    className="mt-1.5 w-full rounded-xl border border-[#0C0D10]/15 bg-[#FAF7F2] px-3.5 py-2.5 text-sm text-[#0C0D10] outline-none transition focus:border-[#0C0D10] focus:bg-white"
+                  />
+                </div>
+
+                {/* Interactive Features Checklist inside Form */}
+                <div className="mt-5">
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="inline-flex items-center gap-1.5 text-xs font-bold tracking-wider text-[#0C0D10]/70 uppercase">
+                      <Layers className="h-3.5 w-3.5 text-[#9A7410]" />
+                      3. Features You Want Added (Optional — Tap to Select)
+                    </span>
+                    {selectedFeatures.length > 0 && (
+                      <span className="rounded-full bg-[#0C0D10] px-2.5 py-0.5 text-[10px] font-bold text-[#E5BC41]">
+                        {selectedFeatures.length} selected
+                      </span>
+                    )}
+                  </div>
+                  <div className="mt-2.5 flex flex-wrap gap-2">
+                    {OPTIONAL_FEATURES.map((feat) => {
+                      const active = selectedFeatures.includes(feat.name);
+                      return (
+                        <button
+                          key={feat.id}
+                          type="button"
+                          onClick={() => onToggleFeature(feat.name)}
+                          className={`inline-flex cursor-pointer items-center gap-1.5 rounded-full border px-3 py-1.5 text-[11px] font-bold transition ${
+                            active
+                              ? "border-[#0C0D10] bg-[#0C0D10] text-[#E5BC41]"
+                              : "border-[#0C0D10]/15 bg-[#FAF7F2] text-[#0C0D10]/80 hover:border-[#0C0D10]/45"
+                          }`}
+                        >
+                          {active ? (
+                            <Check className="h-3 w-3 text-[#E5BC41]" />
+                          ) : (
+                            <Plus className="h-3 w-3 text-[#0C0D10]/50" />
+                          )}
+                          {feat.name}
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
+
+                {/* Message / Specific Changes */}
+                <div className="mt-5">
                   <label
                     htmlFor="atech-message"
                     className="block text-xs font-bold text-[#0C0D10]/80"
@@ -417,13 +538,13 @@ export function InquiryFormSection({
                     required
                     value={message}
                     onChange={(e) => setMessage(e.target.value)}
-                    placeholder="Example: Please update Friday hours to 8 PM, add our Pistachio Croissant ($6.50), remove the old promo banner — or build our first bakery website from scratch!"
+                    placeholder="Example: Please update Friday hours to 8 PM, add our Pistachio Croissant ($6.50), add the Catering Calculator — or build our first bakery website from scratch!"
                     className="mt-1.5 w-full rounded-xl border border-[#0C0D10]/15 bg-[#FAF7F2] px-3.5 py-2.5 text-sm text-[#0C0D10] outline-none transition focus:border-[#0C0D10] focus:bg-white"
                   />
                 </div>
 
                 {error && (
-                  <p className="mt-3 rounded-xl bg-rose-50 px-3.5 py-2 text-xs font-semibold text-rose-700">
+                  <p className="mt-3 rounded-xl bg-rose-50 px-3.5 py-2.5 text-xs font-semibold text-rose-700">
                     {error}
                   </p>
                 )}
@@ -436,11 +557,12 @@ export function InquiryFormSection({
                   >
                     <Send className="h-3.5 w-3.5" />
                     {submitting
-                      ? "Sending to Our Team..."
+                      ? "Sending Securely to Our Team..."
                       : "Send Directly to Our Team"}
                   </button>
-                  <span className="text-[11px] font-medium text-[#0C0D10]/60">
-                    {ATECH_BRAND.contact.responseSla}
+                  <span className="inline-flex items-center gap-1.5 text-[11px] font-medium text-[#0C0D10]/60">
+                    <Lock className="h-3.5 w-3.5 text-emerald-600" />
+                    Private &amp; secure · {ATECH_BRAND.contact.responseSla}
                   </span>
                 </div>
               </form>
@@ -461,9 +583,9 @@ export function InquiryFormSection({
               </h3>
               <p className="mt-2.5 text-sm leading-relaxed text-[#FAF7F2]/75">
                 No call centers, no confusing dashboards, and no chasing
-                freelancers. Submit your question or preview edits right here —
-                or simply reply in the DM our team sent you — and we&apos;ll
-                handle everything for you.
+                freelancers. Submit your question, custom feature list, or
+                preview edits right here — and our builders will follow up
+                directly with you.
               </p>
 
               <div className="mt-5 space-y-3 rounded-2xl border border-white/10 bg-[#15171D] p-4 text-xs text-[#FAF7F2]/85">
@@ -525,8 +647,8 @@ export function InquiryFormSection({
                 <li className="flex items-start gap-2.5">
                   <Sparkles className="mt-0.5 h-4 w-4 shrink-0 text-[#9A7410]" />
                   <span>
-                    <strong>Any Edits You Want:</strong> Tell us what to add,
-                    highlight, or remove — we launch it fast.
+                    <strong>Any Features or Edits You Want:</strong> Tick them
+                    in the form and we build &amp; launch it fast.
                   </span>
                 </li>
               </ul>
