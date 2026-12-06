@@ -5,6 +5,7 @@ import { SmeBlueprint } from "@/data/atech";
 import { NavbarAndNotice } from "./NavbarAndNotice";
 import { HeroSection } from "./HeroSection";
 import { WorkSamplesSection } from "./WorkSamplesSection";
+import { WhyChooseUsSection } from "./WhyChooseUsSection";
 import { NoWebsiteBlueprintSection } from "./NoWebsiteBlueprintSection";
 import { ImproveAndGeoSection } from "./ImproveAndGeoSection";
 import { PricingSection } from "./PricingSection";
@@ -33,6 +34,7 @@ export function AtechPageClient() {
             setSelectedPlan(label);
           }}
         />
+        <WhyChooseUsSection />
         <NoWebsiteBlueprintSection onSelectBlueprint={handleSelectBlueprint} />
         <ImproveAndGeoSection />
         <PricingSection

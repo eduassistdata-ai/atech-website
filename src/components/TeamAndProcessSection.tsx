@@ -2,6 +2,7 @@
 
 import { ArrowRight, Globe2, Sparkles, Users } from "lucide-react";
 import { ATECH_BRAND, PROCESS_STEPS, TEAM_MEMBERS } from "@/data/atech";
+import { scrollToSection } from "@/lib/scroll";
 import { InstagramIcon } from "./Icons";
 
 export function TeamAndProcessSection() {
@@ -114,13 +115,14 @@ export function TeamAndProcessSection() {
                 Serving USA, UK, Australia, New Zealand &amp; Similar Markets
               </h3>
             </div>
-            <a
-              href="#contact-form"
-              className="inline-flex items-center gap-1.5 text-xs font-bold text-[#E5BC41] hover:underline"
+            <button
+              type="button"
+              onClick={() => scrollToSection("contact-form")}
+              className="inline-flex cursor-pointer items-center gap-1.5 text-xs font-bold text-[#E5BC41] hover:underline"
             >
               Start a conversation in your timezone
               <ArrowRight className="h-3.5 w-3.5" />
-            </a>
+            </button>
           </div>
 
           <div className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-5">

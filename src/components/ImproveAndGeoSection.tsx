@@ -17,6 +17,7 @@ import {
   GOOGLE_KEYWORD_SHOWCASE,
   SEO_GEO_PILLARS,
 } from "@/data/atech";
+import { scrollToSection } from "@/lib/scroll";
 
 const PILLAR_ICONS = [MapPin, Bot, TrendingUp];
 
@@ -159,13 +160,14 @@ export function ImproveAndGeoSection() {
                   back in your pocket / yr
                 </p>
               </div>
-              <a
-                href="#contact-form"
-                className="col-span-2 inline-flex items-center justify-center gap-1.5 rounded-full bg-[#E5BC41] px-4 py-2.5 text-xs font-extrabold text-[#0C0D10] transition hover:bg-[#F4D05C]"
+              <button
+                type="button"
+                onClick={() => scrollToSection("contact-form")}
+                className="col-span-2 inline-flex cursor-pointer items-center justify-center gap-1.5 rounded-full bg-[#E5BC41] px-4 py-2.5 text-xs font-extrabold text-[#0C0D10] transition hover:bg-[#F4D05C]"
               >
                 Start Keeping Your Margins
                 <ArrowRight className="h-3.5 w-3.5" />
-              </a>
+              </button>
             </div>
           </div>
         </div>

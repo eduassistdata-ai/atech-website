@@ -12,6 +12,7 @@ import {
   Zap,
 } from "lucide-react";
 import { ATECH_BRAND, WORK_SAMPLES } from "@/data/atech";
+import { scrollToSection } from "@/lib/scroll";
 import { ClientHeroGreeting } from "./ClientGreeting";
 import { InstagramIcon } from "./Icons";
 
@@ -93,12 +94,13 @@ export function HeroSection() {
                     </p>
                     <p className="mt-1">
                       We build your very first SME website from scratch —{" "}
-                      <a
-                        href="#start-from-zero"
-                        className="font-bold text-emerald-300 underline decoration-emerald-400/50 underline-offset-2"
+                      <button
+                        type="button"
+                        onClick={() => scrollToSection("start-from-zero")}
+                        className="cursor-pointer font-bold text-emerald-300 underline decoration-emerald-400/50 underline-offset-2 hover:text-emerald-200"
                       >
                         see your tailored blueprint
-                      </a>{" "}
+                      </button>{" "}
                       in 30 seconds.
                     </p>
                   </div>
@@ -108,13 +110,14 @@ export function HeroSection() {
 
             {/* Primary CTAs */}
             <div className="mt-7 flex flex-wrap items-center gap-3.5">
-              <a
-                href="#contact-form"
-                className="inline-flex items-center gap-2 rounded-full bg-[#E5BC41] px-6 py-3.5 text-sm font-bold text-[#0C0D10] shadow-[0_12px_32px_rgba(229,188,65,0.28)] transition hover:bg-[#F4D05C]"
+              <button
+                type="button"
+                onClick={() => scrollToSection("contact-form")}
+                className="inline-flex cursor-pointer items-center gap-2 rounded-full bg-[#E5BC41] px-6 py-3.5 text-sm font-bold text-[#0C0D10] shadow-[0_12px_32px_rgba(229,188,65,0.28)] transition hover:bg-[#F4D05C]"
               >
                 Talk to Our Team / Request Edits
                 <ArrowRight className="h-4 w-4" />
-              </a>
+              </button>
               <a
                 href={ATECH_BRAND.contact.instagramProfileUrl}
                 target="_blank"
@@ -162,12 +165,13 @@ export function HeroSection() {
                     Real sites shipped across the US &amp; Australia
                   </p>
                 </div>
-                <a
-                  href="#work-samples"
-                  className="text-xs font-semibold text-[#E5BC41] hover:underline"
+                <button
+                  type="button"
+                  onClick={() => scrollToSection("work-samples")}
+                  className="cursor-pointer text-xs font-semibold text-[#E5BC41] hover:underline"
                 >
                   See details ↓
-                </a>
+                </button>
               </div>
 
               <div className="space-y-3.5">

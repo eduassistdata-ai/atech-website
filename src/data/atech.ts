@@ -495,6 +495,97 @@ export const MONTHLY_SCOPE_CLARITY = {
   ],
 };
 
+export const VALUE_AND_SAVINGS = [
+  {
+    metric: "Save 25%–35%",
+    label: "On Delivery & Platform Commissions",
+    title: "Keep Your Hard-Earned Margin on Direct Orders",
+    description:
+      "Every takeaway, custom cake, or catering order that comes directly through your website instead of UberEats or DoorDash puts hundreds to thousands of dollars back in your register each month.",
+  },
+  {
+    metric: "Save $1,500+/mo",
+    label: "Vs. Traditional Agencies & Freelancers",
+    title: "Senior Engineering Without Bloated Agency Retainers",
+    description:
+      "Traditional agencies in Sydney, London, or New York charge $3,500–$8,000 upfront plus $400+/mo just to change a photo. Built by ATECH delivers faster custom code at transparent SME pricing.",
+  },
+  {
+    metric: "24/7 Free Leads",
+    label: "Google Local SEO + AI Search (GEO)",
+    title: "Lower Your Reliance on Expensive Paid Ads",
+    description:
+      "Paid ads stop the second you stop paying. We engineer your Google keywords, schema markup, and llms.txt AI search data so organic local customers find you on Google & ChatGPT every single day.",
+  },
+  {
+    metric: "10+ Hrs / Mo",
+    label: "Owner Time Reclaimed",
+    title: "Zero Late-Night Wrestling With Website Builders",
+    description:
+      "After a 12-hour shift baking, cooking, or serving clients, you shouldn't be debugging plugins or resizing menu photos. Send one DM to @ahtesham5_ and our team handles it within 24–48 hours.",
+  },
+];
+
+export const AGENCY_COMPARISON = [
+  {
+    feature: "Custom Brand Design & Speed (<1s Load)",
+    atech: "Hand-coded Next.js tailored to your shop",
+    diy: "Slow generic drag-and-drop template",
+    agency: "Custom, but takes 8–12 weeks",
+  },
+  {
+    feature: "Google Local SEO + AI Search (GEO / llms.txt)",
+    atech: "Built-in from day one",
+    diy: "Mostly missing or DIY guesswork",
+    agency: "Sold as an expensive extra retainer",
+  },
+  {
+    feature: "Zero-Commission Direct Orders & Quotes",
+    atech: "Included (DM, phone, custom builders)",
+    diy: "Requires paid add-ons & plugins",
+    agency: "Extra $1,500+ development fee",
+  },
+  {
+    feature: "Menu, Price & Photo Updates",
+    atech: "Just DM @ahtesham5_ — done in 24–48h",
+    diy: "You spend your own nights doing it",
+    agency: "Slow support tickets + hourly billing",
+  },
+  {
+    feature: "Transparent SME Pricing & Ownership",
+    atech: "Clear one-time + cancel-anytime care",
+    diy: "Cheap upfront, costs hours & lost sales",
+    agency: "$4,000+ upfront + 12-month lock-in",
+  },
+];
+
+export const MONTHLY_WORK_CADENCE = [
+  {
+    tag: "Always-On Infrastructure",
+    title: "Managed Cloud Hosting, SSL & Speed",
+    description:
+      "We monitor uptime 24/7, renew SSL certificates, apply security & framework patches, and keep mobile load speeds sub-second so you never lose a shopper.",
+  },
+  {
+    tag: "On-Demand Storefront Edits",
+    title: "Add, Edit or Remove Anything Fast",
+    description:
+      "New pastry drop, updated prices, seasonal catering tray, fresh photos, or public-holiday hours? Message @ahtesham5_ or submit our form — live in 24–48 hours.",
+  },
+  {
+    tag: "Search Growth (SEO & GEO)",
+    title: "Monthly Google Keyword & AI Freshness",
+    description:
+      "We refine suburb keywords, keep Google Business Profile details aligned, refresh llms.txt AI search data, and publish seasonal landing/promo updates.",
+  },
+  {
+    tag: "Conversion Optimization",
+    title: "Continuous Revenue & Lead Tweaks",
+    description:
+      "We spotlight your highest-margin items, refresh Google Reviews, test CTA placement, and proactively suggest improvements that bring more direct calls & orders.",
+  },
+];
+
 export const PROCESS_STEPS = [
   {
     step: "01",

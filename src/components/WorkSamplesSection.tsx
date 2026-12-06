@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { ArrowUpRight, CheckCircle2, Sparkles, Store } from "lucide-react";
 import { INDUSTRIES, WORK_SAMPLES } from "@/data/atech";
+import { scrollToSection } from "@/lib/scroll";
 
 export function WorkSamplesSection({
   onSelectProjectInterest,
@@ -31,16 +32,17 @@ export function WorkSamplesSection({
               zero-commission ordering, and full Google SEO + AI Search (GEO).
             </p>
           </div>
-          <a
-            href="#contact-form"
-            onClick={() =>
-              onSelectProjectInterest("Custom Website Build (Like Work Samples)")
-            }
-            className="inline-flex shrink-0 items-center gap-2 self-start rounded-full bg-[#0C0D10] px-5 py-3 text-xs font-bold text-[#FAF7F2] transition hover:bg-[#1E212B] md:self-auto"
+          <button
+            type="button"
+            onClick={() => {
+              onSelectProjectInterest("Custom Website Build (Like Work Samples)");
+              scrollToSection("contact-form");
+            }}
+            className="inline-flex shrink-0 cursor-pointer items-center gap-2 self-start rounded-full bg-[#0C0D10] px-5 py-3 text-xs font-bold text-[#FAF7F2] transition hover:bg-[#1E212B] md:self-auto"
           >
             Want This for Your Business?
             <ArrowUpRight className="h-4 w-4 text-[#E5BC41]" />
-          </a>
+          </button>
         </div>
 
         {/* Two Featured Live Work Samples */}
@@ -146,17 +148,18 @@ export function WorkSamplesSection({
                     Open {sample.liveUrl.replace("https://", "")}
                     <ArrowUpRight className="h-3.5 w-3.5" />
                   </a>
-                  <a
-                    href="#contact-form"
-                    onClick={() =>
+                  <button
+                    type="button"
+                    onClick={() => {
                       onSelectProjectInterest(
                         `Build a site inspired by ${sample.name}`
-                      )
-                    }
-                    className="inline-flex items-center gap-1.5 rounded-full bg-[#E5BC41] px-4 py-2 text-xs font-bold text-[#0C0D10] transition hover:bg-[#F4D05C]"
+                      );
+                      scrollToSection("contact-form");
+                    }}
+                    className="inline-flex cursor-pointer items-center gap-1.5 rounded-full bg-[#E5BC41] px-4 py-2 text-xs font-bold text-[#0C0D10] transition hover:bg-[#F4D05C]"
                   >
                     Build Mine Like This
-                  </a>
+                  </button>
                 </div>
               </div>
             </article>

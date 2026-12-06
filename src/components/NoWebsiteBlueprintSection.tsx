@@ -11,6 +11,7 @@ import {
   Target,
 } from "lucide-react";
 import { SME_BLUEPRINTS, SmeBlueprint } from "@/data/atech";
+import { scrollToSection } from "@/lib/scroll";
 
 export function NoWebsiteBlueprintSection({
   onSelectBlueprint,
@@ -151,15 +152,18 @@ export function NoWebsiteBlueprintSection({
             </div>
 
             <div className="space-y-2.5 pt-2">
-              <a
-                href="#contact-form"
-                onClick={() => onSelectBlueprint(current)}
-                className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#E5BC41] px-5 py-3.5 text-xs font-extrabold text-[#0C0D10] transition hover:bg-[#F4D05C]"
+              <button
+                type="button"
+                onClick={() => {
+                  onSelectBlueprint(current);
+                  scrollToSection("contact-form");
+                }}
+                className="inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-[#E5BC41] px-5 py-3.5 text-xs font-extrabold text-[#0C0D10] transition hover:bg-[#F4D05C]"
               >
                 <Sparkles className="h-4 w-4" />
                 Build My {current.label} Website
                 <ArrowRight className="h-4 w-4" />
-              </a>
+              </button>
               <p className="text-center text-[11px] text-[#FAF7F2]/55">
                 No existing website required • Preview before going live
               </p>

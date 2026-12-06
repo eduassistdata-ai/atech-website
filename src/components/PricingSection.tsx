@@ -3,6 +3,7 @@
 import { useState } from "react";
 import {
   ArrowRight,
+  CalendarCheck,
   CheckCircle2,
   CreditCard,
   Globe2,
@@ -16,9 +17,11 @@ import {
   CurrencyCode,
   MONTHLY_PLANS,
   MONTHLY_SCOPE_CLARITY,
+  MONTHLY_WORK_CADENCE,
   ONE_TIME_PLANS,
   formatMoney,
 } from "@/data/atech";
+import { scrollToSection } from "@/lib/scroll";
 
 export function PricingSection({
   onSelectPlan,
@@ -29,10 +32,15 @@ export function PricingSection({
   const currency =
     CURRENCIES.find((c) => c.code === currencyCode) ?? CURRENCIES[0];
 
+  function handleChoosePlan(label: string) {
+    onSelectPlan(label);
+    scrollToSection("contact-form");
+  }
+
   return (
     <section
       id="pricing"
-      className="scroll-mt-24 border-b border-[#0C0D10]/10 bg-[#FAF7F2] py-16 text-[#0C0D10] sm:py-24"
+      className="scroll-mt-20 border-b border-[#0C0D10]/10 bg-[#FAF7F2] py-16 text-[#0C0D10] sm:py-24"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* Header + Multi-Currency Switcher */}
@@ -66,7 +74,7 @@ export function PricingSection({
                     key={c.code}
                     type="button"
                     onClick={() => setCurrencyCode(c.code)}
-                    className={`rounded-full px-3.5 py-1.5 text-xs font-bold transition ${
+                    className={`cursor-pointer rounded-full px-3.5 py-1.5 text-xs font-bold transition ${
                       active
                         ? "bg-[#0C0D10] text-[#E5BC41]"
                         : "text-[#0C0D10]/70 hover:text-[#0C0D10]"
@@ -154,14 +162,14 @@ export function PricingSection({
                     ))}
                   </ul>
 
-                  <a
-                    href="#contact-form"
+                  <button
+                    type="button"
                     onClick={() =>
-                      onSelectPlan(
+                      handleChoosePlan(
                         `${plan.name} (${displayPrice} ${currency.code} One-Time)`
                       )
                     }
-                    className={`mt-7 inline-flex w-full items-center justify-center gap-2 rounded-full px-5 py-3 text-xs font-bold transition ${
+                    className={`mt-7 inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-full px-5 py-3 text-xs font-bold transition ${
                       plan.popular
                         ? "bg-[#E5BC41] text-[#0C0D10] hover:bg-[#F4D05C]"
                         : "bg-[#0C0D10] text-[#FAF7F2] hover:bg-[#1E212B]"
@@ -169,30 +177,52 @@ export function PricingSection({
                   >
                     {plan.ctaLabel}
                     <ArrowRight className="h-3.5 w-3.5" />
-                  </a>
+                  </button>
                 </div>
               );
             })}
           </div>
         </div>
 
-        {/* PART 2: MONTHLY SUBSCRIPTION */}
-        <div className="mt-14">
-          <div className="mb-5 flex flex-wrap items-center justify-between gap-2">
+        {/* PART 2: MONTHLY WORK & CARE SUBSCRIPTION */}
+        <div className="mt-16">
+          <div className="mb-6 flex flex-wrap items-center justify-between gap-2">
             <div>
-              <h3 className="flex items-center gap-2 font-serif text-2xl font-bold text-[#0C0D10]">
+              <h3 className="flex items-center gap-2 font-serif text-2xl font-bold text-[#0C0D10] sm:text-3xl">
                 <RefreshCw className="h-5 w-5 text-[#9A7410]" />
-                Step 2 — Monthly Care &amp; Growth Subscription
+                Step 2 — Ongoing Monthly Work &amp; Care Subscription
               </h3>
-              <p className="mt-1 text-xs text-[#0C0D10]/70 sm:text-sm">
-                &ldquo;We handle your digital world for you&rdquo; — need to add
-                a new menu item, update prices, swap photos, or push a holiday
-                promo? Just DM us.
+              <p className="mt-1.5 max-w-2xl text-xs text-[#0C0D10]/70 sm:text-sm">
+                Most SME websites break or go stale within 6 months. With our
+                monthly work plan, you get a dedicated digital team handling
+                updates, hosting, speed, and Google/AI visibility every single
+                month.
               </p>
             </div>
-            <span className="rounded-full bg-emerald-100 px-3 py-1 text-xs font-bold text-emerald-800">
-              Cancel or pause anytime · No lock-in
+            <span className="rounded-full bg-emerald-100 px-3.5 py-1.5 text-xs font-bold text-emerald-800">
+              Cancel or pause anytime · Zero lock-in
             </span>
+          </div>
+
+          {/* 4-Pillar "What Our Monthly Work Covers Every Month" Grid */}
+          <div className="mb-7 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {MONTHLY_WORK_CADENCE.map((item) => (
+              <div
+                key={item.title}
+                className="rounded-2xl border border-[#0C0D10]/10 bg-white p-5 shadow-sm"
+              >
+                <span className="inline-flex items-center gap-1 text-[10px] font-extrabold tracking-wider text-[#9A7410] uppercase">
+                  <CalendarCheck className="h-3.5 w-3.5" />
+                  {item.tag}
+                </span>
+                <h4 className="mt-2 font-serif text-lg font-bold text-[#0C0D10]">
+                  {item.title}
+                </h4>
+                <p className="mt-1.5 text-xs leading-relaxed text-[#0C0D10]/70">
+                  {item.description}
+                </p>
+              </div>
+            ))}
           </div>
 
           <div className="grid gap-6 lg:grid-cols-2">
@@ -245,18 +275,18 @@ export function PricingSection({
                   </div>
 
                   <div className="mt-6 pt-2">
-                    <a
-                      href="#contact-form"
+                    <button
+                      type="button"
                       onClick={() =>
-                        onSelectPlan(
+                        handleChoosePlan(
                           `Build + ${plan.name} (${displayMonthly}/mo ${currency.code})`
                         )
                       }
-                      className="inline-flex w-full items-center justify-center gap-2 rounded-full border border-[#0C0D10] bg-white px-5 py-2.5 text-xs font-bold text-[#0C0D10] transition hover:bg-[#0C0D10] hover:text-[#E5BC41]"
+                      className="inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-full border border-[#0C0D10] bg-white px-5 py-2.5 text-xs font-bold text-[#0C0D10] transition hover:bg-[#0C0D10] hover:text-[#E5BC41]"
                     >
                       Pair With {plan.name}
                       <ArrowRight className="h-3.5 w-3.5" />
-                    </a>
+                    </button>
                   </div>
                 </div>
               );
@@ -264,7 +294,7 @@ export function PricingSection({
           </div>
         </div>
 
-        {/* Clear Monthly Edit Scope & Ownership Box (Removes Buyer Fear) */}
+        {/* Clear Monthly Edit Scope & Ownership Box */}
         <div className="mt-8 grid gap-6 rounded-3xl border border-[#0C0D10]/12 bg-white p-6 sm:p-8 lg:grid-cols-2">
           <div>
             <p className="text-xs font-bold tracking-[0.14em] text-[#9A7410] uppercase">

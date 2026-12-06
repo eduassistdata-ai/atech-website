@@ -9,6 +9,7 @@ import {
   X,
 } from "lucide-react";
 import { ATECH_BRAND, FAQS, WORK_SAMPLES } from "@/data/atech";
+import { scrollToSection } from "@/lib/scroll";
 import { AtechLogo } from "./AtechLogo";
 import { InstagramIcon } from "./Icons";
 
@@ -75,13 +76,14 @@ export function FaqAndFooter() {
               bakery or SME website.
             </p>
             <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
-              <a
-                href="#contact-form"
-                className="inline-flex items-center gap-2 rounded-full bg-[#E5BC41] px-6 py-3 text-xs font-extrabold text-[#0C0D10] transition hover:bg-[#F4D05C]"
+              <button
+                type="button"
+                onClick={() => scrollToSection("contact-form")}
+                className="inline-flex cursor-pointer items-center gap-2 rounded-full bg-[#E5BC41] px-6 py-3 text-xs font-extrabold text-[#0C0D10] transition hover:bg-[#F4D05C]"
               >
                 Submit Your Request
                 <ArrowRight className="h-4 w-4" />
-              </a>
+              </button>
               <a
                 href={ATECH_BRAND.contact.instagramProfileUrl}
                 target="_blank"
@@ -161,14 +163,22 @@ export function FaqAndFooter() {
                   </a>
                 </li>
                 <li>
-                  <a href="#contact-form" className="hover:text-[#E5BC41]">
+                  <button
+                    type="button"
+                    onClick={() => scrollToSection("contact-form")}
+                    className="cursor-pointer hover:text-[#E5BC41]"
+                  >
                     Submit Website Edit / Inquiry Form
-                  </a>
+                  </button>
                 </li>
                 <li>
-                  <a href="#pricing" className="hover:text-[#E5BC41]">
+                  <button
+                    type="button"
+                    onClick={() => scrollToSection("pricing")}
+                    className="cursor-pointer hover:text-[#E5BC41]"
+                  >
                     SME Pricing (USD / GBP / AUD / NZD)
-                  </a>
+                  </button>
                 </li>
               </ul>
             </div>
