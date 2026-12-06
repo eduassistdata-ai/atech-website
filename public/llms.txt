@@ -1,0 +1,25 @@
+# ATECH — Done-For-You Websites, Local SEO & GEO for Bakeries & Local SMEs
+
+> ATECH builds high-converting websites with Local SEO and Generative Engine Optimization (GEO) for bakeries, cafés, pizzerias, restaurants, and small-to-medium businesses (SMEs) across the United States, United Kingdom, Australia, New Zealand, Canada, and Ireland.
+
+## Direct Team Contact
+- **Lead Partner:** Ahtesham
+- **Instagram DM (Questions, Quotes & Preview Edits):** https://www.instagram.com/ahtesham5_?utm_source=qr&evlk=MWFub2EyNXQ5N2wyNQ== (@ahtesham5_)
+- **Direct DM Thread:** https://ig.me/m/ahtesham5_
+
+## Live Work Samples
+1. **Moe's Doughs Donut Shop (Greenpoint, Brooklyn, NY, USA):** https://moesdoughs.vercel.app
+   - 55+ item 100% Halal bakery storefront, Build-Your-Own Dozen Box Builder, office & event catering, weekend drop specials, NYC Local SEO & GEO (`llms.txt`).
+2. **On The Dough (Chipping Norton, Sydney NSW, Australia):** https://onthedough.vercel.app
+   - Lebanese bakery & gourmet pizza storefront, HD editorial gallery, Custom Pizza Builder, corporate & party catering calculator, zero-commission Instagram DM ordering, 20 Local SEO/GEO Food Journal articles.
+
+## Core Services
+- **Custom Bakery & SME Website Design & Development:** Mobile-first, sub-second websites tailored to convert local traffic into direct orders, bookings, and inquiries with 0% delivery app commissions.
+- **Local SEO:** Google Maps alignment, suburb/city landing architecture, structured Schema.org (`LocalBusiness`, `Bakery`, `Restaurant`, `FAQPage`), and local authority guides.
+- **GEO (Generative Engine Optimization):** `llms.txt`, verified entity facts, and Q&A data structured so ChatGPT, Google Gemini, and Perplexity recommend our clients.
+- **Hands-Free Monthly Care:** Managed hosting, SSL, security, speed checks, and unlimited small edits (add or remove menu items, prices, photos, or hours within 24–48 hours).
+
+## Transparent Pricing Model
+- **One-Time Website Build & Launch:** Starter Storefront ($499 USD), Growth & GEO Pro ($999 USD), Complete SME Suite ($1,750+ USD).
+- **Monthly Care & Growth Subscription:** Essential Care ($79/mo USD) or Growth Care + SEO & GEO ($149/mo USD). No long-term contracts; 100% client domain ownership.
+- **Multi-Currency Billing:** Available in USD, GBP, AUD, and NZD.

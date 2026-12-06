@@ -1,0 +1,38 @@
+@import "tailwindcss";
+
+:root {
+  --atech-ink: #0c0d10;
+  --atech-ink-soft: #15171d;
+  --atech-ink-card: #1b1e26;
+  --atech-cream: #faf7f2;
+  --atech-cream-soft: #f2ece2;
+  --atech-gold: #e5bc41;
+  --atech-gold-bright: #f4d05c;
+  --atech-emerald: #10b981;
+  --atech-border-dark: rgba(255, 255, 255, 0.1);
+  --atech-border-light: rgba(12, 13, 16, 0.1);
+}
+
+@theme inline {
+  --color-background: var(--atech-ink);
+  --color-foreground: var(--atech-cream);
+  --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-playfair), Georgia, serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--atech-ink);
+  color: var(--atech-cream);
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}

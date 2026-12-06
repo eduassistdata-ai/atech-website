@@ -1,0 +1,298 @@
+"use client";
+
+import { useState } from "react";
+import {
+  ArrowRight,
+  CheckCircle2,
+  Globe2,
+  RefreshCw,
+  ShieldCheck,
+  Sparkles,
+} from "lucide-react";
+import {
+  CURRENCIES,
+  CurrencyCode,
+  MONTHLY_PLANS,
+  ONE_TIME_PLANS,
+  formatMoney,
+} from "@/data/atech";
+
+export function PricingSection({
+  onSelectPlan,
+}: {
+  onSelectPlan: (planLabel: string) => void;
+}) {
+  const [currencyCode, setCurrencyCode] = useState<CurrencyCode>("USD");
+  const currency =
+    CURRENCIES.find((c) => c.code === currencyCode) ?? CURRENCIES[0];
+
+  return (
+    <section
+      id="pricing"
+      className="scroll-mt-24 border-b border-[#0C0D10]/10 bg-[#FAF7F2] py-16 text-[#0C0D10] sm:py-24"
+    >
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        {/* Header + Multi-Currency Switcher */}
+        <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
+          <div className="max-w-2xl">
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-[#0C0D10]/15 bg-white px-3 py-1 text-xs font-bold tracking-[0.14em] text-[#9A7410] uppercase">
+              <Sparkles className="h-3.5 w-3.5" />
+              Transparent SME Pricing
+            </span>
+            <h2 className="mt-4 font-serif text-3xl font-bold tracking-tight text-[#0C0D10] sm:text-4xl lg:text-5xl">
+              Simple Two-Part Pricing: One-Time Build + Hands-Free Monthly Care.
+            </h2>
+            <p className="mt-3 text-base text-[#0C0D10]/70">
+              Built for small and medium businesses across the USA, UK,
+              Australia &amp; New Zealand. No bloated agency retainers, no
+              surprise bills, and full ownership of your domain.
+            </p>
+          </div>
+
+          {/* Currency Switcher */}
+          <div className="flex flex-col items-start gap-1.5 lg:items-end">
+            <span className="inline-flex items-center gap-1.5 text-[11px] font-bold tracking-wider text-[#0C0D10]/60 uppercase">
+              <Globe2 className="h-3.5 w-3.5 text-[#9A7410]" />
+              View Prices In Your Currency
+            </span>
+            <div className="inline-flex rounded-full border border-[#0C0D10]/15 bg-white p-1 shadow-sm">
+              {CURRENCIES.map((c) => {
+                const active = c.code === currency.code;
+                return (
+                  <button
+                    key={c.code}
+                    type="button"
+                    onClick={() => setCurrencyCode(c.code)}
+                    className={`rounded-full px-3.5 py-1.5 text-xs font-bold transition ${
+                      active
+                        ? "bg-[#0C0D10] text-[#E5BC41]"
+                        : "text-[#0C0D10]/70 hover:text-[#0C0D10]"
+                    }`}
+                  >
+                    {c.flag} · {c.code}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+        </div>
+
+        {/* PART 1: ONE-TIME BUILD */}
+        <div className="mt-12">
+          <div className="mb-5 flex items-center justify-between">
+            <h3 className="font-serif text-2xl font-bold text-[#0C0D10]">
+              Step 1 — One-Time Website Build &amp; Launch
+            </h3>
+            <span className="hidden text-xs font-semibold text-[#0C0D10]/60 sm:inline">
+              Paid once to design, engineer &amp; launch your site
+            </span>
+          </div>
+
+          <div className="grid gap-6 lg:grid-cols-3">
+            {ONE_TIME_PLANS.map((plan) => {
+              const displayPrice = `${formatMoney(plan.usdPrice, currency)}${
+                plan.suffix ?? ""
+              }`;
+              return (
+                <div
+                  key={plan.id}
+                  className={`relative flex flex-col rounded-3xl p-6 transition sm:p-7 ${
+                    plan.popular
+                      ? "border-2 border-[#E5BC41] bg-[#0C0D10] text-[#FAF7F2] shadow-[0_24px_60px_rgba(12,13,16,0.18)]"
+                      : "border border-[#0C0D10]/12 bg-white text-[#0C0D10]"
+                  }`}
+                >
+                  {plan.badge && (
+                    <span className="absolute -top-3.5 right-6 rounded-full bg-[#E5BC41] px-3.5 py-1 text-[11px] font-extrabold tracking-wide text-[#0C0D10] uppercase shadow">
+                      {plan.badge}
+                    </span>
+                  )}
+
+                  <h4 className="font-serif text-2xl font-bold">{plan.name}</h4>
+                  <p
+                    className={`mt-2 text-xs leading-relaxed sm:text-sm ${
+                      plan.popular ? "text-[#FAF7F2]/75" : "text-[#0C0D10]/70"
+                    }`}
+                  >
+                    {plan.subtitle}
+                  </p>
+
+                  <div className="mt-6 flex items-baseline gap-2 border-b border-current/10 pb-5">
+                    <span className="font-serif text-4xl font-extrabold tracking-tight">
+                      {displayPrice}
+                    </span>
+                    <span
+                      className={`text-xs font-semibold ${
+                        plan.popular ? "text-[#E5BC41]" : "text-[#0C0D10]/60"
+                      }`}
+                    >
+                      {currency.code} · one-time build
+                    </span>
+                  </div>
+
+                  <ul className="mt-5 flex-1 space-y-3 text-xs leading-relaxed sm:text-sm">
+                    {plan.features.map((feat) => (
+                      <li key={feat} className="flex items-start gap-2.5">
+                        <CheckCircle2
+                          className={`mt-0.5 h-4 w-4 shrink-0 ${
+                            plan.popular ? "text-[#E5BC41]" : "text-emerald-600"
+                          }`}
+                        />
+                        <span
+                          className={
+                            plan.popular
+                              ? "text-[#FAF7F2]/90"
+                              : "text-[#0C0D10]/80"
+                          }
+                        >
+                          {feat}
+                        </span>
+                      </li>
+                    ))}
+                  </ul>
+
+                  <a
+                    href="#contact-form"
+                    onClick={() =>
+                      onSelectPlan(
+                        `${plan.name} (${displayPrice} ${currency.code} One-Time)`
+                      )
+                    }
+                    className={`mt-7 inline-flex w-full items-center justify-center gap-2 rounded-full px-5 py-3 text-xs font-bold transition ${
+                      plan.popular
+                        ? "bg-[#E5BC41] text-[#0C0D10] hover:bg-[#F4D05C]"
+                        : "bg-[#0C0D10] text-[#FAF7F2] hover:bg-[#1E212B]"
+                    }`}
+                  >
+                    {plan.ctaLabel}
+                    <ArrowRight className="h-3.5 w-3.5" />
+                  </a>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+
+        {/* PART 2: MONTHLY SUBSCRIPTION */}
+        <div className="mt-14">
+          <div className="mb-5 flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h3 className="flex items-center gap-2 font-serif text-2xl font-bold text-[#0C0D10]">
+                <RefreshCw className="h-5 w-5 text-[#9A7410]" />
+                Step 2 — Monthly Care &amp; Growth Subscription
+              </h3>
+              <p className="mt-1 text-xs text-[#0C0D10]/70 sm:text-sm">
+                &ldquo;We handle your digital world for you&rdquo; — need to add
+                a new menu item, update prices, swap photos, or push a holiday
+                promo? Just DM us.
+              </p>
+            </div>
+            <span className="rounded-full bg-emerald-100 px-3 py-1 text-xs font-bold text-emerald-800">
+              Cancel or pause anytime · No lock-in
+            </span>
+          </div>
+
+          <div className="grid gap-6 lg:grid-cols-2">
+            {MONTHLY_PLANS.map((plan) => {
+              const displayMonthly = formatMoney(plan.usdMonthly, currency);
+              return (
+                <div
+                  key={plan.id}
+                  className={`flex flex-col justify-between rounded-3xl p-6 sm:p-7 ${
+                    plan.recommended
+                      ? "border-2 border-[#0C0D10] bg-[#F2ECE2]"
+                      : "border border-[#0C0D10]/12 bg-white"
+                  }`}
+                >
+                  <div>
+                    <div className="flex items-start justify-between gap-4">
+                      <div>
+                        <div className="flex items-center gap-2">
+                          <h4 className="font-serif text-2xl font-bold text-[#0C0D10]">
+                            {plan.name}
+                          </h4>
+                          {plan.badge && (
+                            <span className="rounded-full bg-[#0C0D10] px-2.5 py-0.5 text-[10px] font-bold text-[#E5BC41] uppercase">
+                              {plan.badge}
+                            </span>
+                          )}
+                        </div>
+                        <p className="mt-1.5 text-xs leading-relaxed text-[#0C0D10]/75 sm:text-sm">
+                          {plan.subtitle}
+                        </p>
+                      </div>
+                      <div className="shrink-0 text-right">
+                        <div className="font-serif text-3xl font-extrabold text-[#0C0D10]">
+                          {displayMonthly}
+                        </div>
+                        <div className="text-[11px] font-semibold text-[#0C0D10]/60">
+                          {currency.code} / month
+                        </div>
+                      </div>
+                    </div>
+
+                    <ul className="mt-5 space-y-2.5 border-t border-[#0C0D10]/10 pt-5 text-xs text-[#0C0D10]/85 sm:text-sm">
+                      {plan.features.map((feat) => (
+                        <li key={feat} className="flex items-start gap-2.5">
+                          <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600" />
+                          <span>{feat}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+
+                  <div className="mt-6 pt-2">
+                    <a
+                      href="#contact-form"
+                      onClick={() =>
+                        onSelectPlan(
+                          `Build + ${plan.name} (${displayMonthly}/mo ${currency.code})`
+                        )
+                      }
+                      className="inline-flex w-full items-center justify-center gap-2 rounded-full border border-[#0C0D10] bg-white px-5 py-2.5 text-xs font-bold text-[#0C0D10] transition hover:bg-[#0C0D10] hover:text-[#E5BC41]"
+                    >
+                      Pair With {plan.name}
+                      <ArrowRight className="h-3.5 w-3.5" />
+                    </a>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+
+        {/* Promising Trust & Guarantee Bar */}
+        <div className="mt-10 grid gap-4 rounded-3xl border border-[#0C0D10]/12 bg-[#0C0D10] p-6 text-[#FAF7F2] sm:grid-cols-2 lg:grid-cols-4">
+          {[
+            {
+              title: "Preview-First Confidence",
+              desc: "Review your custom site and request edits before launch.",
+            },
+            {
+              title: "100% Ownership Always",
+              desc: "You own your domain, branding, photos & business content.",
+            },
+            {
+              title: "Zero Long-Term Lock-In",
+              desc: "Monthly care is flexible — stay because it saves you time.",
+            },
+            {
+              title: "Global SME Billing",
+              desc: "Simple invoices in USD, GBP, AUD & NZD for international teams.",
+            },
+          ].map((g) => (
+            <div key={g.title} className="flex items-start gap-3">
+              <ShieldCheck className="mt-0.5 h-5 w-5 shrink-0 text-[#E5BC41]" />
+              <div>
+                <p className="text-xs font-bold text-[#FAF7F2]">{g.title}</p>
+                <p className="mt-1 text-[11px] leading-relaxed text-[#FAF7F2]/70">
+                  {g.desc}
+                </p>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
