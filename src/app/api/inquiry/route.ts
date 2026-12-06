@@ -38,7 +38,7 @@ export async function POST(request: Request) {
       businessName,
       country: (body.country ?? "Not specified").trim(),
       industry: (body.industry ?? "Bakery / SME").trim(),
-      contactInfo: (body.contactInfo ?? "Via Instagram DM").trim(),
+      contactInfo: (body.contactInfo ?? "Not provided").trim(),
       planInterest: (body.planInterest ?? "Not decided yet").trim(),
       message,
       referralClient: (body.referralClient ?? "Direct").trim(),
@@ -108,7 +108,10 @@ export async function POST(request: Request) {
     });
   } catch {
     return NextResponse.json(
-      { ok: false, error: "Unable to process request. Please message @ahtesham5_ on Instagram." },
+      {
+        ok: false,
+        error: "Unable to process your request right now. Please try submitting again.",
+      },
       { status: 500 }
     );
   }

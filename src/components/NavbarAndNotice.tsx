@@ -2,11 +2,9 @@
 
 import { useEffect, useState } from "react";
 import { Menu, X, MessageSquare, Sparkles, ArrowRight } from "lucide-react";
-import { ATECH_BRAND } from "@/data/atech";
 import { scrollToSection, scrollToTop } from "@/lib/scroll";
 import { AtechLogo } from "./AtechLogo";
 import { ClientBannerText } from "./ClientGreeting";
-import { InstagramIcon } from "./Icons";
 
 const NAV_LINKS = [
   { id: "work-samples", label: "Work" },
@@ -31,7 +29,7 @@ export function NavbarAndNotice() {
 
   return (
     <>
-      {/* Slim, Non-Sticky Top Announcement Strip (scrolls cleanly away so header stays sleek) */}
+      {/* Slim, Non-Sticky Top Announcement Strip */}
       <div className="border-b border-[#E5BC41]/20 bg-gradient-to-r from-[#16130C] via-[#1E1910] to-[#16130C] px-4 py-2 text-center text-xs text-[#FAF7F2]">
         <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-center gap-x-2.5 gap-y-1">
           <span className="inline-flex items-center gap-1.5 font-semibold text-[#E5BC41]">
@@ -40,23 +38,15 @@ export function NavbarAndNotice() {
           </span>
           <span className="hidden text-[#FAF7F2]/35 sm:inline">|</span>
           <span className="text-[#FAF7F2]/80">
-            Check your DM from{" "}
-            <a
-              href={ATECH_BRAND.contact.instagramProfileUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="font-bold text-[#E5BC41] underline decoration-[#E5BC41]/50 underline-offset-2 hover:text-[#F4D05C]"
-            >
-              {ATECH_BRAND.contact.instagramHandle}
-            </a>{" "}
-            to add, edit, or remove anything.
+            Check your DM or submit any changes below — our team will add, edit,
+            or remove anything for you.
           </span>
           <button
             type="button"
             onClick={() => scrollToSection("contact-form")}
             className="inline-flex cursor-pointer items-center gap-1 rounded-full bg-[#E5BC41]/15 px-2.5 py-0.5 text-[11px] font-bold text-[#E5BC41] ring-1 ring-[#E5BC41]/40 transition hover:bg-[#E5BC41] hover:text-[#0C0D10]"
           >
-            Request Edits
+            Talk to Our Team
             <ArrowRight className="h-3 w-3" />
           </button>
         </div>
@@ -97,22 +87,20 @@ export function NavbarAndNotice() {
           </nav>
 
           <div className="hidden items-center gap-2 lg:flex">
-            <a
-              href={ATECH_BRAND.contact.instagramProfileUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-[#15171D] px-3.5 py-2 text-xs font-semibold text-[#FAF7F2] transition hover:border-[#E5BC41]/60 hover:text-[#E5BC41]"
+            <button
+              type="button"
+              onClick={() => scrollToSection("pricing")}
+              className="inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-white/15 bg-[#15171D] px-3.5 py-2 text-xs font-semibold text-[#FAF7F2] transition hover:border-[#E5BC41]/60 hover:text-[#E5BC41]"
             >
-              <InstagramIcon className="h-3.5 w-3.5 text-[#E5BC41]" />
-              {ATECH_BRAND.contact.instagramHandle}
-            </a>
+              View Pricing
+            </button>
             <button
               type="button"
               onClick={() => scrollToSection("contact-form")}
               className="inline-flex cursor-pointer items-center gap-1.5 rounded-full bg-[#E5BC41] px-4 py-2 text-xs font-extrabold text-[#0C0D10] shadow-[0_6px_20px_rgba(229,188,65,0.28)] transition hover:bg-[#F4D05C]"
             >
               <MessageSquare className="h-3.5 w-3.5" />
-              Talk to Team
+              Talk to Our Team
             </button>
           </div>
 
@@ -155,15 +143,16 @@ export function NavbarAndNotice() {
                   <MessageSquare className="h-3.5 w-3.5" />
                   Talk to Our Team
                 </button>
-                <a
-                  href={ATECH_BRAND.contact.instagramProfileUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center gap-1.5 rounded-full border border-[#E5BC41]/40 bg-[#1B1E26] px-4 py-2.5 text-xs font-semibold text-[#E5BC41]"
+                <button
+                  type="button"
+                  onClick={() => {
+                    setMobileOpen(false);
+                    scrollToSection("pricing");
+                  }}
+                  className="inline-flex cursor-pointer items-center justify-center gap-1.5 rounded-full border border-[#E5BC41]/40 bg-[#1B1E26] px-4 py-2.5 text-xs font-semibold text-[#E5BC41]"
                 >
-                  <InstagramIcon className="h-3.5 w-3.5" />
-                  DM {ATECH_BRAND.contact.instagramHandle}
-                </a>
+                  View SME Pricing
+                </button>
               </div>
             </div>
           </div>

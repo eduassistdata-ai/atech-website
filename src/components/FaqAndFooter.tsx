@@ -5,13 +5,13 @@ import {
   ArrowRight,
   ChevronDown,
   ExternalLink,
+  MessageSquare,
   ShieldCheck,
   X,
 } from "lucide-react";
 import { ATECH_BRAND, FAQS, WORK_SAMPLES } from "@/data/atech";
 import { scrollToSection } from "@/lib/scroll";
 import { AtechLogo } from "./AtechLogo";
-import { InstagramIcon } from "./Icons";
 
 export function FaqAndFooter() {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
@@ -81,18 +81,17 @@ export function FaqAndFooter() {
                 onClick={() => scrollToSection("contact-form")}
                 className="inline-flex cursor-pointer items-center gap-2 rounded-full bg-[#E5BC41] px-6 py-3 text-xs font-extrabold text-[#0C0D10] transition hover:bg-[#F4D05C]"
               >
-                Submit Your Request
+                <MessageSquare className="h-4 w-4" />
+                Talk to Our Team
                 <ArrowRight className="h-4 w-4" />
               </button>
-              <a
-                href={ATECH_BRAND.contact.instagramProfileUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-[#15171D] px-6 py-3 text-xs font-bold text-[#FAF7F2] transition hover:border-[#E5BC41] hover:text-[#E5BC41]"
+              <button
+                type="button"
+                onClick={() => scrollToSection("start-from-zero")}
+                className="inline-flex cursor-pointer items-center gap-2 rounded-full border border-white/20 bg-[#15171D] px-6 py-3 text-xs font-bold text-[#FAF7F2] transition hover:border-[#E5BC41] hover:text-[#E5BC41]"
               >
-                <InstagramIcon className="h-4 w-4 text-[#E5BC41]" />
-                DM {ATECH_BRAND.contact.instagramHandle}
-              </a>
+                Explore SME Blueprints
+              </button>
             </div>
           </div>
         </div>
@@ -152,23 +151,22 @@ export function FaqAndFooter() {
               </h4>
               <ul className="mt-3 space-y-2.5 text-xs">
                 <li>
-                  <a
-                    href={ATECH_BRAND.contact.instagramProfileUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 font-semibold text-[#FAF7F2] hover:text-[#E5BC41]"
+                  <button
+                    type="button"
+                    onClick={() => scrollToSection("contact-form")}
+                    className="inline-flex cursor-pointer items-center gap-2 font-semibold text-[#FAF7F2] hover:text-[#E5BC41]"
                   >
-                    <InstagramIcon className="h-3.5 w-3.5 text-[#E5BC41]" />
-                    Instagram {ATECH_BRAND.contact.instagramHandle}
-                  </a>
+                    <MessageSquare className="h-3.5 w-3.5 text-[#E5BC41]" />
+                    Talk to Our Team / Request Edits
+                  </button>
                 </li>
                 <li>
                   <button
                     type="button"
-                    onClick={() => scrollToSection("contact-form")}
+                    onClick={() => scrollToSection("start-from-zero")}
                     className="cursor-pointer hover:text-[#E5BC41]"
                   >
-                    Submit Website Edit / Inquiry Form
+                    No Website Yet? SME Blueprints
                   </button>
                 </li>
                 <li>
@@ -243,11 +241,8 @@ export function FaqAndFooter() {
                   sell or share your contact details with third-party marketers.
                 </p>
                 <p>
-                  To request deletion of any inquiry data, message{" "}
-                  <strong className="text-[#E5BC41]">
-                    {ATECH_BRAND.contact.instagramHandle}
-                  </strong>{" "}
-                  on Instagram.
+                  To request deletion of any inquiry data, submit a quick
+                  deletion request via the Talk to Our Team form on this site.
                 </p>
               </div>
             ) : (

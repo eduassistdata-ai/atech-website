@@ -118,9 +118,7 @@ export default function RootLayout({
     founder: {
       "@type": "Person",
       name: ATECH_BRAND.contact.leadName,
-      sameAs: [ATECH_BRAND.contact.instagramProfileUrl],
     },
-    sameAs: [ATECH_BRAND.contact.instagramProfileUrl],
     serviceType: [
       "Bakery Website Design & Development",
       "Small & Medium Business (SME) Website Development",

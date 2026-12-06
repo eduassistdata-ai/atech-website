@@ -32,11 +32,8 @@ export const ATECH_BRAND = {
   siteUrl: "https://builtbyatech.vercel.app",
   contact: {
     leadName: "Ahtesham",
-    instagramHandle: "@ahtesham5_",
-    instagramProfileUrl:
-      "https://www.instagram.com/ahtesham5_?utm_source=qr&evlk=MWFub2EyNXQ5N2wyNQ==",
-    instagramDmUrl: "https://ig.me/m/ahtesham5_",
-    responseSla: "Fast reply daily • Website edits delivered in 24–48h",
+    teamLabel: "Built by ATECH Team",
+    responseSla: "Fast daily replies • Website edits delivered in 24–48h",
   },
   regions: [
     { code: "AU", name: "Australia", cities: "Sydney, Melbourne, Brisbane, Perth & local suburbs" },
@@ -332,7 +329,7 @@ export const BEFORE_AFTER = {
     "A bespoke, ultra-fast mobile-first website crafted from scratch around your brand, real photos & best-selling offers.",
     "Direct zero-commission ordering, catering quotes, click-to-call, and instant DM/form inquiries straight to you.",
     "Engineered from day one with Google Local SEO keywords + AI Search (GEO) so both Google and AI assistants recommend you.",
-    "100% hands-free ongoing care: DM @ahtesham5_ or submit our form anytime to add, edit, or remove anything.",
+    "100% hands-free ongoing care: message our team or submit our quick form anytime to add, edit, or remove anything.",
   ],
 };
 
@@ -457,7 +454,7 @@ export const MONTHLY_PLANS: MonthlyPlan[] = [
     features: [
       "Managed high-speed global hosting, SSL & 99.9% uptime monitoring",
       "Unlimited routine edits: add or remove menu items, prices, photos & hours",
-      "Direct DM (@ahtesham5_) & form request access — 24–48h turnaround",
+      "Direct team request access — fast 24–48h edit turnaround",
       "Monthly performance, mobile responsiveness & link health checks",
       "No lock-in contract — cancel or pause anytime",
     ],
@@ -488,7 +485,7 @@ export const MONTHLY_SCOPE_CLARITY = {
     "Ongoing Google keyword metadata & AI search (llms.txt) freshness",
   ],
   guarantees: [
-    "24–48 hour typical edit turnaround via Instagram DM or form",
+    "24–48 hour typical edit turnaround via our direct team request form or your existing message thread",
     "You retain 100% ownership of your domain, photos & brand assets",
     "Zero surprise fees — major brand-new custom apps are quoted upfront before work starts",
     "Cancel or pause your monthly care plan anytime with no lock-in",
@@ -522,7 +519,7 @@ export const VALUE_AND_SAVINGS = [
     label: "Owner Time Reclaimed",
     title: "Zero Late-Night Wrestling With Website Builders",
     description:
-      "After a 12-hour shift baking, cooking, or serving clients, you shouldn't be debugging plugins or resizing menu photos. Send one DM to @ahtesham5_ and our team handles it within 24–48 hours.",
+      "After a 12-hour shift baking, cooking, or serving clients, you shouldn't be debugging plugins or resizing menu photos. Send one quick message to our team and we handle it within 24–48 hours.",
   },
 ];
 
@@ -547,7 +544,7 @@ export const AGENCY_COMPARISON = [
   },
   {
     feature: "Menu, Price & Photo Updates",
-    atech: "Just DM @ahtesham5_ — done in 24–48h",
+    atech: "Message our team — done in 24–48h",
     diy: "You spend your own nights doing it",
     agency: "Slow support tickets + hourly billing",
   },
@@ -570,7 +567,7 @@ export const MONTHLY_WORK_CADENCE = [
     tag: "On-Demand Storefront Edits",
     title: "Add, Edit or Remove Anything Fast",
     description:
-      "New pastry drop, updated prices, seasonal catering tray, fresh photos, or public-holiday hours? Message @ahtesham5_ or submit our form — live in 24–48 hours.",
+      "New pastry drop, updated prices, seasonal catering tray, fresh photos, or public-holiday hours? Send our team a quick request — live in 24–48 hours.",
   },
   {
     tag: "Search Growth (SEO & GEO)",
@@ -609,7 +606,7 @@ export const PROCESS_STEPS = [
     step: "04",
     title: "We Handle Your World Ongoing",
     description:
-      "New seasonal item, price tweak, holiday hours, or fresh Google keyword push? Just DM @ahtesham5_ or submit our form — our team handles it for you.",
+      "New seasonal item, price tweak, holiday hours, or fresh Google keyword push? Just message our team or submit our quick form — we handle it for you.",
   },
 ];
 
@@ -617,7 +614,7 @@ export const TEAM_MEMBERS = [
   {
     name: "Ahtesham",
     role: "Founder & Client Partner",
-    badge: "Direct Contact • @ahtesham5_",
+    badge: "Founder • Direct Builder Access",
     bio: "Your direct line to Built by ATECH. Ahtesham works one-on-one with bakery and SME owners across Australia, the US, UK, and New Zealand to scope first-time builds, handle rapid preview edits, and drive real local growth.",
     highlight: "Talk directly to the builder — never a slow agency ticket queue.",
   },
@@ -644,7 +641,7 @@ export const FAQS = [
   },
   {
     q: "I received a DM with a preview website for my shop — what should I do next?",
-    a: "Reply directly to Ahtesham's DM on Instagram (@ahtesham5_) or use the quick form on this page to tell us anything you want added, edited, or removed (menu items, prices, photos, hours, colors, or wording). We'll refine the preview fast so you see the exact finished result before going live.",
+    a: "Simply reply to our team's message in your inbox or use the Talk to Our Team form on this page to tell us anything you want added, edited, or removed (menu items, prices, photos, hours, colors, or wording). We'll refine your preview fast so you see the exact finished result before going live.",
   },
   {
     q: "How do Google keywords, Local SEO, and GEO actually bring me customers?",
@@ -660,6 +657,6 @@ export const FAQS = [
   },
   {
     q: "Which countries do you work with, and how fast are edits?",
-    a: "We build and manage websites for small and medium businesses across Australia, the USA, UK, New Zealand, Canada, Ireland, and similar markets. Drop a quick DM to @ahtesham5_ or submit our form anytime in your timezone — routine edits are typically live within 24–48 hours.",
+    a: "We build and manage websites for small and medium businesses across Australia, the USA, UK, New Zealand, Canada, Ireland, and similar markets. Submit a quick request to our team anytime in your timezone — routine edits are typically live within 24–48 hours.",
   },
 ];

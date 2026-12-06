@@ -11,10 +11,9 @@ import {
   Sparkles,
   Zap,
 } from "lucide-react";
-import { ATECH_BRAND, WORK_SAMPLES } from "@/data/atech";
+import { WORK_SAMPLES } from "@/data/atech";
 import { scrollToSection } from "@/lib/scroll";
 import { ClientHeroGreeting } from "./ClientGreeting";
-import { InstagramIcon } from "./Icons";
 
 export function HeroSection() {
   return (
@@ -70,16 +69,15 @@ export function HeroSection() {
                       Have a preview site from our DM?
                     </p>
                     <p className="mt-1">
-                      Check your Instagram DM from{" "}
-                      <a
-                        href={ATECH_BRAND.contact.instagramProfileUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="font-bold text-[#E5BC41] underline decoration-[#E5BC41]/50 underline-offset-2"
+                      Check your DM from our team or{" "}
+                      <button
+                        type="button"
+                        onClick={() => scrollToSection("contact-form")}
+                        className="cursor-pointer font-bold text-[#E5BC41] underline decoration-[#E5BC41]/50 underline-offset-2 hover:text-[#F4D05C]"
                       >
-                        {ATECH_BRAND.contact.instagramHandle}
-                      </a>{" "}
-                      or submit below to add, edit, or remove anything.
+                        submit your changes below
+                      </button>{" "}
+                      to add, edit, or remove anything fast.
                     </p>
                   </div>
                 </div>
@@ -118,15 +116,13 @@ export function HeroSection() {
                 Talk to Our Team / Request Edits
                 <ArrowRight className="h-4 w-4" />
               </button>
-              <a
-                href={ATECH_BRAND.contact.instagramProfileUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-[#15171D] px-6 py-3.5 text-sm font-semibold text-[#FAF7F2] transition hover:border-[#E5BC41] hover:text-[#E5BC41]"
+              <button
+                type="button"
+                onClick={() => scrollToSection("work-samples")}
+                className="inline-flex cursor-pointer items-center gap-2 rounded-full border border-white/20 bg-[#15171D] px-6 py-3.5 text-sm font-semibold text-[#FAF7F2] transition hover:border-[#E5BC41] hover:text-[#E5BC41]"
               >
-                <InstagramIcon className="h-4 w-4 text-[#E5BC41]" />
-                DM Ahtesham ({ATECH_BRAND.contact.instagramHandle})
-              </a>
+                Explore Live Work Samples
+              </button>
             </div>
 
             {/* Compact Value Strip */}
