@@ -4,15 +4,18 @@ import { useState } from "react";
 import {
   ArrowRight,
   CheckCircle2,
+  CreditCard,
   Globe2,
   RefreshCw,
   ShieldCheck,
   Sparkles,
 } from "lucide-react";
 import {
+  ATECH_BRAND,
   CURRENCIES,
   CurrencyCode,
   MONTHLY_PLANS,
+  MONTHLY_SCOPE_CLARITY,
   ONE_TIME_PLANS,
   formatMoney,
 } from "@/data/atech";
@@ -22,7 +25,7 @@ export function PricingSection({
 }: {
   onSelectPlan: (planLabel: string) => void;
 }) {
-  const [currencyCode, setCurrencyCode] = useState<CurrencyCode>("USD");
+  const [currencyCode, setCurrencyCode] = useState<CurrencyCode>("AUD");
   const currency =
     CURRENCIES.find((c) => c.code === currencyCode) ?? CURRENCIES[0];
 
@@ -43,9 +46,9 @@ export function PricingSection({
               Simple Two-Part Pricing: One-Time Build + Hands-Free Monthly Care.
             </h2>
             <p className="mt-3 text-base text-[#0C0D10]/70">
-              Built for small and medium businesses across the USA, UK,
-              Australia &amp; New Zealand. No bloated agency retainers, no
-              surprise bills, and full ownership of your domain.
+              Built for small and medium businesses across Australia, the USA,
+              UK &amp; New Zealand. No bloated agency retainers, no surprise
+              bills, and 100% ownership of your domain.
             </p>
           </div>
 
@@ -261,36 +264,60 @@ export function PricingSection({
           </div>
         </div>
 
-        {/* Promising Trust & Guarantee Bar */}
-        <div className="mt-10 grid gap-4 rounded-3xl border border-[#0C0D10]/12 bg-[#0C0D10] p-6 text-[#FAF7F2] sm:grid-cols-2 lg:grid-cols-4">
-          {[
-            {
-              title: "Preview-First Confidence",
-              desc: "Review your custom site and request edits before launch.",
-            },
-            {
-              title: "100% Ownership Always",
-              desc: "You own your domain, branding, photos & business content.",
-            },
-            {
-              title: "Zero Long-Term Lock-In",
-              desc: "Monthly care is flexible — stay because it saves you time.",
-            },
-            {
-              title: "Global SME Billing",
-              desc: "Simple invoices in USD, GBP, AUD & NZD for international teams.",
-            },
-          ].map((g) => (
-            <div key={g.title} className="flex items-start gap-3">
-              <ShieldCheck className="mt-0.5 h-5 w-5 shrink-0 text-[#E5BC41]" />
-              <div>
-                <p className="text-xs font-bold text-[#FAF7F2]">{g.title}</p>
-                <p className="mt-1 text-[11px] leading-relaxed text-[#FAF7F2]/70">
-                  {g.desc}
-                </p>
+        {/* Clear Monthly Edit Scope & Ownership Box (Removes Buyer Fear) */}
+        <div className="mt-8 grid gap-6 rounded-3xl border border-[#0C0D10]/12 bg-white p-6 sm:p-8 lg:grid-cols-2">
+          <div>
+            <p className="text-xs font-bold tracking-[0.14em] text-[#9A7410] uppercase">
+              Zero Ambiguity · What Counts as a Monthly Edit?
+            </p>
+            <h4 className="mt-1.5 font-serif text-xl font-bold text-[#0C0D10]">
+              Included Unlimited Every Month
+            </h4>
+            <ul className="mt-4 space-y-2.5 text-xs text-[#0C0D10]/80 sm:text-sm">
+              {MONTHLY_SCOPE_CLARITY.included.map((item) => (
+                <li key={item} className="flex items-start gap-2">
+                  <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600" />
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div className="flex flex-col justify-between border-t border-[#0C0D10]/10 pt-5 lg:border-t-0 lg:border-l lg:pt-0 lg:pl-7">
+            <div>
+              <p className="text-xs font-bold tracking-[0.14em] text-emerald-700 uppercase">
+                Our Promise to Local SMEs
+              </p>
+              <h4 className="mt-1.5 font-serif text-xl font-bold text-[#0C0D10]">
+                100% Ownership &amp; Transparent Billing
+              </h4>
+              <ul className="mt-4 space-y-2.5 text-xs text-[#0C0D10]/80 sm:text-sm">
+                {MONTHLY_SCOPE_CLARITY.guarantees.map((item) => (
+                  <li key={item} className="flex items-start gap-2">
+                    <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-[#9A7410]" />
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div className="mt-5 rounded-2xl bg-[#FAF7F2] p-4">
+              <div className="flex items-center gap-1.5 text-[11px] font-bold tracking-wider text-[#0C0D10]/70 uppercase">
+                <CreditCard className="h-3.5 w-3.5 text-[#9A7410]" />
+                Accepted International Payment Methods
+              </div>
+              <div className="mt-2 flex flex-wrap gap-1.5">
+                {ATECH_BRAND.paymentMethods.map((method) => (
+                  <span
+                    key={method}
+                    className="rounded-full border border-[#0C0D10]/10 bg-white px-2.5 py-1 text-[11px] font-semibold text-[#0C0D10]/85"
+                  >
+                    {method}
+                  </span>
+                ))}
               </div>
             </div>
-          ))}
+          </div>
         </div>
       </div>
     </section>

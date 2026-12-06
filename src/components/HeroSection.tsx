@@ -59,29 +59,49 @@ export function HeroSection() {
               commissions or touching a single line of code.
             </p>
 
-            {/* Clear "Check Your DM" Box for Preview Visitors */}
-            <div className="mt-6 rounded-2xl border border-[#E5BC41]/35 bg-[#161512] p-4 sm:p-5">
-              <div className="flex items-start gap-3">
-                <div className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#E5BC41]/15 text-[#E5BC41]">
-                  <Sparkles className="h-4 w-4" />
+            {/* Dual-Path Welcome Box: Preview Recipients + First-Time Website Builders */}
+            <div className="mt-6 grid gap-3 sm:grid-cols-2">
+              <div className="rounded-2xl border border-[#E5BC41]/35 bg-[#161512] p-4">
+                <div className="flex items-start gap-2.5">
+                  <Sparkles className="mt-0.5 h-4 w-4 shrink-0 text-[#E5BC41]" />
+                  <div className="text-xs leading-relaxed text-[#FAF7F2]/80">
+                    <p className="font-bold text-[#FAF7F2]">
+                      Have a preview site from our DM?
+                    </p>
+                    <p className="mt-1">
+                      Check your Instagram DM from{" "}
+                      <a
+                        href={ATECH_BRAND.contact.instagramProfileUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="font-bold text-[#E5BC41] underline decoration-[#E5BC41]/50 underline-offset-2"
+                      >
+                        {ATECH_BRAND.contact.instagramHandle}
+                      </a>{" "}
+                      or submit below to add, edit, or remove anything.
+                    </p>
+                  </div>
                 </div>
-                <div className="text-sm leading-relaxed text-[#FAF7F2]/85">
-                  <p className="font-bold text-[#FAF7F2]">
-                    Want to add, edit, or remove anything on your preview site?
-                  </p>
-                  <p className="mt-1 text-xs text-[#FAF7F2]/75 sm:text-sm">
-                    Check your Instagram DM from{" "}
-                    <a
-                      href={ATECH_BRAND.contact.instagramProfileUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="font-bold text-[#E5BC41] underline decoration-[#E5BC41]/50 underline-offset-2"
-                    >
-                      {ATECH_BRAND.contact.instagramHandle}
-                    </a>{" "}
-                    or submit the quick form below — our team will tailor your
-                    menu, prices, photos, and branding fast.
-                  </p>
+              </div>
+
+              <div className="rounded-2xl border border-emerald-400/30 bg-[#111816] p-4">
+                <div className="flex items-start gap-2.5">
+                  <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-400" />
+                  <div className="text-xs leading-relaxed text-[#FAF7F2]/80">
+                    <p className="font-bold text-[#FAF7F2]">
+                      Don&apos;t have a website yet?
+                    </p>
+                    <p className="mt-1">
+                      We build your very first SME website from scratch —{" "}
+                      <a
+                        href="#start-from-zero"
+                        className="font-bold text-emerald-300 underline decoration-emerald-400/50 underline-offset-2"
+                      >
+                        see your tailored blueprint
+                      </a>{" "}
+                      in 30 seconds.
+                    </p>
+                  </div>
                 </div>
               </div>
             </div>

@@ -1,7 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Playfair_Display, Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
-import { ATECH_BRAND, FAQS } from "@/data/atech";
+import { ATECH_BRAND, FAQS, MONTHLY_PLANS, ONE_TIME_PLANS } from "@/data/atech";
 
 const playfair = Playfair_Display({
   subsets: ["latin"],
@@ -26,46 +26,71 @@ export const viewport: Viewport = {
 
 export const metadata: Metadata = {
   metadataBase: new URL(ATECH_BRAND.siteUrl),
+  alternates: {
+    canonical: "/",
+  },
   title:
-    "ATECH | Done-For-You Bakery & SME Websites, Local SEO & GEO (US, UK, AU, NZ)",
+    "Built by ATECH | Bakery & SME Websites, Google Local SEO & GEO (AU, US, UK, NZ)",
   description: ATECH_BRAND.description,
   keywords: [
-    "ATECH web agency",
-    "bakery website builder",
-    "SME website design USA UK Australia New Zealand",
-    "local SEO for bakeries",
-    "GEO generative engine optimization for small business",
-    "done for you bakery website",
-    "direct ordering bakery website",
+    "Built by ATECH",
+    "ATECH web studio",
+    "bakery website design",
+    "bakery website builder Australia",
+    "bakery website design USA UK New Zealand",
+    "small business website design",
+    "SME website development",
+    "first website for small business",
+    "build a website for my bakery",
+    "local SEO for bakeries and cafes",
+    "Google SEO for small business",
+    "GEO generative engine optimization",
+    "AI search optimization for local business",
+    "zero commission direct ordering website",
+    "restaurant and takeaway website builder",
+    "done for you small business website",
+    "monthly website care and maintenance SME",
+    "Sydney bakery website designer",
+    "Melbourne cafe website design",
+    "Brooklyn donut shop website",
+    "London small business web design",
+    "Auckland SME website builder",
     "Moe's Doughs website",
     "On The Dough website",
   ],
   openGraph: {
-    title: "ATECH — Websites, Local SEO & GEO for Bakeries & Local SMEs",
+    title: "Built by ATECH — Bakery & SME Websites, Google SEO & AI Search (GEO)",
     description:
-      "We build high-converting websites for bakeries & local SMEs across the USA, UK, Australia & New Zealand — and handle everything for you. Check your DM or message @ahtesham5_.",
+      "We build done-for-you websites for bakeries & local SMEs across Australia, USA, UK & New Zealand — whether editing your preview or building your very first site from scratch.",
+    url: ATECH_BRAND.siteUrl,
     type: "website",
     locale: "en_US",
-    siteName: "ATECH",
+    siteName: "Built by ATECH",
     images: [
       {
         url: "/images/work/onthedough-hero.jpg",
         width: 1200,
         height: 630,
-        alt: "ATECH Bakery & SME Websites — Moe's Doughs & On The Dough",
+        alt: "Built by ATECH — Bakery & SME Websites (Moe's Doughs & On The Dough)",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "ATECH | Bakery & SME Websites, Local SEO & GEO",
+    title: "Built by ATECH | Bakery & SME Websites, Google SEO & GEO",
     description:
-      "We build your website, optimize Google & AI search (GEO), and handle every edit for you. Serving USA, UK, Australia & New Zealand.",
+      "We build your website from scratch or customize your preview, rank your Google keywords & AI search (GEO), and handle every edit for you.",
     images: ["/images/work/onthedough-hero.jpg"],
   },
   robots: {
     index: true,
     follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+    },
   },
 };
 
@@ -77,14 +102,15 @@ export default function RootLayout({
   const organizationSchema = {
     "@context": "https://schema.org",
     "@type": "ProfessionalService",
-    name: ATECH_BRAND.fullName,
-    alternateName: ATECH_BRAND.name,
+    name: ATECH_BRAND.brandMark,
+    alternateName: [ATECH_BRAND.name, ATECH_BRAND.fullName],
     url: ATECH_BRAND.siteUrl,
     description: ATECH_BRAND.description,
+    priceRange: "$499 - $1,750+ USD",
     areaServed: [
+      "Australia",
       "United States",
       "United Kingdom",
-      "Australia",
       "New Zealand",
       "Canada",
       "Ireland",
@@ -97,11 +123,32 @@ export default function RootLayout({
     sameAs: [ATECH_BRAND.contact.instagramProfileUrl],
     serviceType: [
       "Bakery Website Design & Development",
-      "Small & Medium Business (SME) Web Development",
-      "Local SEO Services",
+      "Small & Medium Business (SME) Website Development",
+      "First-Time Business Website Creation",
+      "Google Local SEO & Keyword Optimization",
       "Generative Engine Optimization (GEO)",
       "Monthly Website Care & Management",
     ],
+    hasOfferCatalog: {
+      "@type": "OfferCatalog",
+      name: "Built by ATECH SME Website & Monthly Care Packages",
+      itemListElement: [
+        ...ONE_TIME_PLANS.map((plan) => ({
+          "@type": "Offer",
+          name: `${plan.name} (One-Time Build)`,
+          description: plan.subtitle,
+          price: plan.usdPrice,
+          priceCurrency: "USD",
+        })),
+        ...MONTHLY_PLANS.map((plan) => ({
+          "@type": "Offer",
+          name: `${plan.name} (Monthly Subscription)`,
+          description: plan.subtitle,
+          price: plan.usdMonthly,
+          priceCurrency: "USD",
+        })),
+      ],
+    },
   };
 
   const faqSchema = {
@@ -122,7 +169,7 @@ export default function RootLayout({
       lang="en"
       className={`${playfair.variable} ${jakarta.variable} scroll-smooth`}
     >
-      <body className="min-h-screen bg-[#0C0D10] text-[#FAF7F2] antialiased selection:bg-[#E5BC41] selection:text-[#0C0D10]">
+      <body className="min-h-screen bg-[#0C0D10] pb-20 text-[#FAF7F2] antialiased selection:bg-[#E5BC41] selection:text-[#0C0D10] lg:pb-0">
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationSchema) }}

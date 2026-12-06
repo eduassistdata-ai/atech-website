@@ -176,7 +176,7 @@ export function FaqAndFooter() {
 
           <div className="mt-6 flex flex-col items-center justify-between gap-4 text-xs text-[#FAF7F2]/55 sm:flex-row">
             <span>
-              © {new Date().getFullYear()} ATECH Digital Studio. All rights
+              © {new Date().getFullYear()} Built by ATECH (builtbyatech.vercel.app). All rights
               reserved.
             </span>
             <div className="flex items-center gap-5">

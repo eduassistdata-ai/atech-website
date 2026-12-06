@@ -24,12 +24,12 @@ export function AtechLogo({
       </span>
       <div className="flex flex-col leading-none">
         <span
-          className={`font-sans ${wordSize} font-extrabold tracking-[0.14em] text-[#FAF7F2]`}
+          className={`font-sans ${wordSize} font-extrabold tracking-[0.12em] text-[#FAF7F2]`}
         >
-          ATECH
+          BUILT BY <span className="text-[#E5BC41]">ATECH</span>
         </span>
         {showSub && (
-          <span className="mt-1 text-[10px] font-semibold tracking-[0.2em] text-[#E5BC41] uppercase">
+          <span className="mt-1 text-[10px] font-semibold tracking-[0.18em] text-[#FAF7F2]/65 uppercase">
             Bakery &amp; SME Web Studio
           </span>
         )}

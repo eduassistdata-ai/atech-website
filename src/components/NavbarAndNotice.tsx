@@ -9,7 +9,7 @@ import { InstagramIcon } from "./Icons";
 
 const NAV_LINKS = [
   { href: "#work-samples", label: "Work Samples" },
-  { href: "#how-we-improve", label: "How We Improve" },
+  { href: "#start-from-zero", label: "No Website Yet?" },
   { href: "#seo-geo", label: "SEO & GEO" },
   { href: "#pricing", label: "Pricing" },
   { href: "#team", label: "Our Team" },

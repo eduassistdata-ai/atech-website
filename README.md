@@ -1,6 +1,6 @@
-# ATECH — Bakery & SME Web Agency (`atech-website`)
+# Built by ATECH — Bakery & SME Web Studio (`builtbyatech.vercel.app`)
 
-One-page high-converting agency website for **ATECH Digital Studio** — building custom websites, Local SEO, AI Search (GEO), and hands-free monthly care for bakeries, cafés, restaurants, and local SMEs across the **USA, UK, Australia, New Zealand, Canada & Ireland**.
+One-page high-converting agency website for **Built by ATECH** — building custom websites from scratch or refining preview sites, with Google Local SEO keywords, AI Search (GEO), and hands-free monthly care for bakeries, cafés, restaurants, and local SMEs across **Australia, USA, UK, New Zealand, Canada & Ireland**.
 
 ## Highlights
 - **Personalized Preview-to-Client Welcome Bar:** Supports `?client=<BusinessName>` links from client preview sites (e.g., *On The Dough*, *Moe's Doughs*) greeting business owners and inviting them to check their Instagram DM (`@ahtesham5_`) or request edits immediately.

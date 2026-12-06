@@ -36,28 +36,34 @@ const INTENT_OPTIONS: { value: IntentType; shortLabel: string }[] = [
 
 export function InquiryFormSection({
   selectedPlan,
-  onClearSelectedPlan,
+  selectedIndustry,
+  onClearSelection,
 }: {
   selectedPlan: string;
-  onClearSelectedPlan: () => void;
+  selectedIndustry: string;
+  onClearSelection: () => void;
 }) {
   const [intent, setIntent] = useState<IntentType>(
     "Edit My Preview Site (Add / Remove / Change)"
   );
   const [name, setName] = useState("");
   const [businessName, setBusinessName] = useState("");
-  const [country, setCountry] = useState("United States (USA)");
-  const [industry, setIndustry] = useState("Bakery / Donut / Pastry Shop");
+  const [country, setCountry] = useState("Australia");
+  const [customIndustry, setCustomIndustry] = useState(
+    "Bakery / Donut / Pastry Shop"
+  );
   const [contactInfo, setContactInfo] = useState("");
   const [customPlanInterest, setCustomPlanInterest] = useState(
     "One-Time Build + Monthly Care Subscription"
   );
   const [message, setMessage] = useState("");
 
-  const activeIntent: IntentType = selectedPlan
-    ? "Start a New Website Project"
-    : intent;
+  const activeIntent: IntentType =
+    selectedPlan || selectedIndustry
+      ? "Start a New Website Project"
+      : intent;
   const planInterest = selectedPlan || customPlanInterest;
+  const industry = selectedIndustry || customIndustry;
 
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -274,7 +280,7 @@ export function InquiryFormSection({
                           key={opt.value}
                           type="button"
                           onClick={() => {
-                            onClearSelectedPlan();
+                            onClearSelection();
                             setIntent(opt.value);
                           }}
                           className={`rounded-2xl border px-3.5 py-2.5 text-left text-xs font-bold transition ${
@@ -360,7 +366,10 @@ export function InquiryFormSection({
                     <select
                       id="atech-industry"
                       value={industry}
-                      onChange={(e) => setIndustry(e.target.value)}
+                      onChange={(e) => {
+                        onClearSelection();
+                        setCustomIndustry(e.target.value);
+                      }}
                       className="mt-1.5 w-full rounded-xl border border-[#0C0D10]/15 bg-[#FAF7F2] px-3.5 py-2.5 text-sm text-[#0C0D10] outline-none transition focus:border-[#0C0D10] focus:bg-white"
                     >
                       <option>Bakery / Donut / Pastry Shop</option>
@@ -402,7 +411,7 @@ export function InquiryFormSection({
                       type="text"
                       value={planInterest}
                       onChange={(e) => {
-                        onClearSelectedPlan();
+                        onClearSelection();
                         setCustomPlanInterest(e.target.value);
                       }}
                       className="mt-1.5 w-full rounded-xl border border-[#0C0D10]/15 bg-[#FAF7F2] px-3.5 py-2.5 text-sm text-[#0C0D10] outline-none transition focus:border-[#0C0D10] focus:bg-white"

@@ -1,25 +1,30 @@
-# ATECH — Done-For-You Websites, Local SEO & GEO for Bakeries & Local SMEs
+# Built by ATECH — Done-For-You Websites, Google Local SEO & GEO for Bakeries & Local SMEs
 
-> ATECH builds high-converting websites with Local SEO and Generative Engine Optimization (GEO) for bakeries, cafés, pizzerias, restaurants, and small-to-medium businesses (SMEs) across the United States, United Kingdom, Australia, New Zealand, Canada, and Ireland.
+> Built by ATECH (https://builtbyatech.vercel.app) designs, builds, and manages high-converting websites with Google Local SEO keywords and Generative Engine Optimization (GEO) for bakeries, cafés, pizzerias, restaurants, salons, clinics, trades, and small-to-medium businesses (SMEs) across Australia, the United States, the United Kingdom, New Zealand, Canada, and Ireland.
+
+## Who We Help
+- **Preview Site Recipients:** Business owners who received a custom preview build via DM can message `@ahtesham5_` or submit the site form to add, edit, or remove anything fast.
+- **First-Time SME Website Owners (Starting From Zero):** Small and medium businesses that have never had a website yet — we handle everything from scratch (design, menu/service layout, Google keywords, domain setup, and launch in 5–7 days).
 
 ## Direct Team Contact
 - **Lead Partner:** Ahtesham
+- **Website:** https://builtbyatech.vercel.app
 - **Instagram DM (Questions, Quotes & Preview Edits):** https://www.instagram.com/ahtesham5_?utm_source=qr&evlk=MWFub2EyNXQ5N2wyNQ== (@ahtesham5_)
 - **Direct DM Thread:** https://ig.me/m/ahtesham5_
 
 ## Live Work Samples
 1. **Moe's Doughs Donut Shop (Greenpoint, Brooklyn, NY, USA):** https://moesdoughs.vercel.app
-   - 55+ item 100% Halal bakery storefront, Build-Your-Own Dozen Box Builder, office & event catering, weekend drop specials, NYC Local SEO & GEO (`llms.txt`).
+   - 55+ item 100% Halal bakery storefront, Build-Your-Own Dozen Box Builder, office & event catering, weekend drop specials, NYC Google Local SEO & GEO (`llms.txt`).
 2. **On The Dough (Chipping Norton, Sydney NSW, Australia):** https://onthedough.vercel.app
    - Lebanese bakery & gourmet pizza storefront, HD editorial gallery, Custom Pizza Builder, corporate & party catering calculator, zero-commission Instagram DM ordering, 20 Local SEO/GEO Food Journal articles.
 
 ## Core Services
-- **Custom Bakery & SME Website Design & Development:** Mobile-first, sub-second websites tailored to convert local traffic into direct orders, bookings, and inquiries with 0% delivery app commissions.
-- **Local SEO:** Google Maps alignment, suburb/city landing architecture, structured Schema.org (`LocalBusiness`, `Bakery`, `Restaurant`, `FAQPage`), and local authority guides.
+- **Zero-to-One SME & Bakery Websites:** Mobile-first, sub-second websites tailored to your exact business and built for direct zero-commission orders, bookings, and local quotes.
+- **Google Local SEO & Keyword Architecture:** Suburb/city keyword targeting, Google Maps alignment, `LocalBusiness` / `Bakery` / `Restaurant` / `FAQPage` Schema.org markup, and local authority content.
 - **GEO (Generative Engine Optimization):** `llms.txt`, verified entity facts, and Q&A data structured so ChatGPT, Google Gemini, and Perplexity recommend our clients.
-- **Hands-Free Monthly Care:** Managed hosting, SSL, security, speed checks, and unlimited small edits (add or remove menu items, prices, photos, or hours within 24–48 hours).
+- **Hands-Free Monthly Care:** Managed hosting, SSL, security, speed checks, and unlimited routine edits (add or remove menu items, prices, photos, or hours within 24–48 hours).
 
 ## Transparent Pricing Model
 - **One-Time Website Build & Launch:** Starter Storefront ($499 USD), Growth & GEO Pro ($999 USD), Complete SME Suite ($1,750+ USD).
-- **Monthly Care & Growth Subscription:** Essential Care ($79/mo USD) or Growth Care + SEO & GEO ($149/mo USD). No long-term contracts; 100% client domain ownership.
-- **Multi-Currency Billing:** Available in USD, GBP, AUD, and NZD.
+- **Monthly Care & Growth Subscription:** Essential Care ($79/mo USD) or Growth Care + SEO & GEO ($149/mo USD). No long-term lock-in; 100% client domain ownership.
+- **Multi-Currency Billing:** USD, GBP, AUD, and NZD via Stripe, Wise, or PayPal.
