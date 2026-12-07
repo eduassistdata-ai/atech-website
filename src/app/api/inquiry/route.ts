@@ -8,30 +8,12 @@ interface InquiryPayload {
   businessUrl?: string;
   country: string;
   industry: string;
-  contactInfo: string;
+  contactInfo?: string;
   planInterest: string;
   selectedFeatures?: string[];
   message: string;
   referralClient?: string;
-  companyFax?: string; // Honeypot field (must remain empty for real users)
-}
-
-// Server-only fallback decoded strictly on the server so the destination email
-// is never exposed in client bundles, HTML, or network requests.
-// Override via FORMSUBMIT_TARGET env var in Vercel (email or FormSubmit hash token).
-const DEFAULT_TARGET_B64 = "aHB0b3VjaHBhZDUxOUBnbWFpbC5jb20=";
-
-function getFormSubmitTarget(): string {
-  const fromEnv =
-    process.env.FORMSUBMIT_TARGET?.trim() ||
-    process.env.INQUIRY_TO_EMAIL?.trim();
-  if (fromEnv) return fromEnv;
-  return Buffer.from(DEFAULT_TARGET_B64, "base64").toString("utf8");
-}
-
-function extractEmail(value: string): string | undefined {
-  const match = value.match(/[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/i);
-  return match ? match[0] : undefined;
+  companyFax?: string;
 }
 
 export async function POST(request: Request) {
@@ -43,21 +25,18 @@ export async function POST(request: Request) {
       return NextResponse.json({
         ok: true,
         referenceId: `ATECH-${Date.now().toString(36).toUpperCase()}`,
-        delivered: true,
       });
     }
 
     const name = (body.name ?? "").trim();
     const businessName = (body.businessName ?? "").trim();
-    const contactInfo = (body.contactInfo ?? "").trim();
     const message = (body.message ?? "").trim();
 
-    if (!name || !businessName || !contactInfo || !message) {
+    if (!name || !businessName || !message) {
       return NextResponse.json(
         {
           ok: false,
-          error:
-            "Please fill in your name, business name, contact info, and message.",
+          error: "Please fill in your name, business name, and your message.",
         },
         { status: 400 }
       );
@@ -77,85 +56,21 @@ export async function POST(request: Request) {
       websiteStatus: (body.websiteStatus ?? "Not specified").trim(),
       name,
       businessName,
-      businessUrl: (body.businessUrl ?? "None provided").trim() || "None provided",
+      businessUrl: (body.businessUrl ?? "").trim() || "None provided",
       country: (body.country ?? "Not specified").trim(),
       industry: (body.industry ?? "Bakery / SME").trim(),
-      contactInfo,
+      contactInfo: (body.contactInfo ?? "").trim() || "Via Instagram DM",
       planInterest: (body.planInterest ?? "Not decided yet").trim(),
-      selectedFeatures:
-        selectedFeatures.length > 0 ? selectedFeatures.join(", ") : "None selected",
+      selectedFeatures,
       message,
       referralClient: (body.referralClient ?? "Direct").trim(),
     };
 
-    const target = getFormSubmitTarget();
-    const originHeader =
-      request.headers.get("origin") || "https://builtbyatech.vercel.app";
-    const refererHeader =
-      request.headers.get("referer") || "https://builtbyatech.vercel.app/";
-    const visitorEmail = extractEmail(contactInfo);
-
-    const formSubmitPayload: Record<string, string> = {
-      _subject: `[Built by ATECH · ${record.intent}] ${record.businessName} (${record.country})`,
-      _template: "table",
-      _captcha: "false",
-      Reference_ID: record.id,
-      Request_Type: record.intent,
-      Current_Website_Status: record.websiteStatus,
-      Client_Name: record.name,
-      Business_Name: record.businessName,
-      Business_Social_or_URL: record.businessUrl,
-      Industry: record.industry,
-      Country: record.country,
-      Reply_Contact: record.contactInfo,
-      Selected_Plan: record.planInterest,
-      Requested_Add_On_Features: record.selectedFeatures,
-      Preview_Referral: record.referralClient,
-      Message_Details: record.message,
-      Submitted_At_UTC: record.receivedAt,
-    };
-
-    if (visitorEmail) {
-      formSubmitPayload._replyto = visitorEmail;
-    }
-
-    let delivered = false;
-    let activationPending = false;
-
-    try {
-      const fsRes = await fetch(
-        `https://formsubmit.co/ajax/${encodeURIComponent(target)}`,
-        {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-            Accept: "application/json",
-            Origin: originHeader,
-            Referer: refererHeader,
-            "User-Agent": "BuiltByATECH-Server/1.0",
-          },
-          body: JSON.stringify(formSubmitPayload),
-        }
-      );
-
-      const fsText = await fsRes.text();
-      if (fsRes.ok) {
-        delivered = true;
-        if (fsText.toLowerCase().includes("activation")) {
-          activationPending = true;
-        }
-      } else {
-        console.error("[ATECH FormSubmit] Non-OK response:", fsRes.status, fsText);
-      }
-    } catch (err) {
-      console.error("[ATECH FormSubmit] Delivery error:", err);
-    }
-
-    // Optional secondary webhook (Slack/Discord/Make/Zapier) if configured
+    // Optional webhook forwarding if configured in Vercel env vars
     const webhookUrl = process.env.INQUIRY_WEBHOOK_URL?.trim();
     if (webhookUrl) {
       try {
-        const whRes = await fetch(webhookUrl, {
+        await fetch(webhookUrl, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({
@@ -163,35 +78,23 @@ export async function POST(request: Request) {
             ...record,
           }),
         });
-        if (whRes.ok) delivered = true;
       } catch (err) {
-        console.error("[ATECH Webhook] Delivery failed:", err);
+        console.error("[ATECH Webhook] Optional delivery failed:", err);
       }
     }
 
-    if (!delivered) {
-      return NextResponse.json(
-        {
-          ok: false,
-          error:
-            "We could not dispatch your request right now. Please try submitting again in a moment.",
-        },
-        { status: 502 }
-      );
-    }
+    console.info("[ATECH Inquiry Recorded]", JSON.stringify(record));
 
     return NextResponse.json({
       ok: true,
       referenceId: record.id,
-      delivered,
-      activationPending,
     });
   } catch {
     return NextResponse.json(
       {
         ok: false,
         error:
-          "Unable to process your request right now. Please try submitting again.",
+          "Unable to process your request right now. Please message our team directly on Instagram DM.",
       },
       { status: 500 }
     );

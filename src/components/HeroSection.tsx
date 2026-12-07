@@ -11,9 +11,10 @@ import {
   Sparkles,
   Zap,
 } from "lucide-react";
-import { WORK_SAMPLES } from "@/data/atech";
+import { ATECH_BRAND, WORK_SAMPLES } from "@/data/atech";
 import { scrollToSection } from "@/lib/scroll";
 import { ClientHeroGreeting } from "./ClientGreeting";
+import { InstagramIcon } from "./Icons";
 
 export function HeroSection() {
   return (
@@ -116,13 +117,15 @@ export function HeroSection() {
                 Talk to Our Team / Request Edits
                 <ArrowRight className="h-4 w-4" />
               </button>
-              <button
-                type="button"
-                onClick={() => scrollToSection("work-samples")}
-                className="inline-flex cursor-pointer items-center gap-2 rounded-full border border-white/20 bg-[#15171D] px-6 py-3.5 text-sm font-semibold text-[#FAF7F2] transition hover:border-[#E5BC41] hover:text-[#E5BC41]"
+              <a
+                href={ATECH_BRAND.contact.instagramDmUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-[#15171D] px-6 py-3.5 text-sm font-semibold text-[#FAF7F2] transition hover:border-[#E5BC41] hover:text-[#E5BC41]"
               >
-                Explore Live Work Samples
-              </button>
+                <InstagramIcon className="h-4 w-4 text-[#E5BC41]" />
+                DM Our Team on Instagram
+              </a>
             </div>
 
             {/* Compact Value Strip */}

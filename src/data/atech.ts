@@ -33,7 +33,11 @@ export const ATECH_BRAND = {
   contact: {
     leadName: "Ahtesham",
     teamLabel: "Built by ATECH Team",
-    responseSla: "Fast daily replies • Website edits delivered in 24–48h",
+    instagramHandle: "@ahtesham5_",
+    instagramDmUrl: "https://ig.me/m/ahtesham5_",
+    instagramProfileUrl:
+      "https://www.instagram.com/ahtesham5_?utm_source=qr&evlk=MWFub2EyNXQ5N2wyNQ==",
+    responseSla: "Fast daily DM replies • Website edits delivered in 24–48h",
   },
   regions: [
     { code: "AU", name: "Australia", cities: "Sydney, Melbourne, Brisbane, Perth & local suburbs" },

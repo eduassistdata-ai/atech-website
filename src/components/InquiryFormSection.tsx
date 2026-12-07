@@ -7,16 +7,16 @@ import {
   ClipboardCheck,
   Clock,
   Copy,
+  ExternalLink,
   Layers,
-  Lock,
   MessageSquare,
   Plus,
   Send,
   ShieldCheck,
   Sparkles,
-  Users,
 } from "lucide-react";
 import { ATECH_BRAND, OPTIONAL_FEATURES } from "@/data/atech";
+import { InstagramIcon } from "./Icons";
 
 type IntentType =
   | "Edit My Preview Site (Add / Remove / Change)"
@@ -73,7 +73,7 @@ export function InquiryFormSection({
     "Growth & GEO Pro + Monthly Care Subscription"
   );
   const [message, setMessage] = useState("");
-  const [companyFax, setCompanyFax] = useState(""); // Honeypot
+  const [companyFax, setCompanyFax] = useState("");
 
   const activeIntent: IntentType =
     selectedPlan || selectedIndustry
@@ -85,12 +85,12 @@ export function InquiryFormSection({
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [submittedRef, setSubmittedRef] = useState<string | null>(null);
-  const [formattedSummary, setFormattedSummary] = useState<string>("");
+  const [formattedDm, setFormattedDm] = useState<string>("");
   const [copied, setCopied] = useState(false);
 
-  function buildSummaryText(refId: string) {
+  function buildDmText(refId: string) {
     return [
-      `Built by ATECH Request [${refId}]`,
+      `Hi Built by ATECH Team! [${refId}]`,
       `Request: ${activeIntent}`,
       `Website Status: ${websiteStatus}`,
       `Name: ${name.trim()}`,
@@ -122,14 +122,9 @@ export function InquiryFormSection({
     e.preventDefault();
     setError(null);
 
-    if (
-      !name.trim() ||
-      !businessName.trim() ||
-      !contactInfo.trim() ||
-      !message.trim()
-    ) {
+    if (!name.trim() || !businessName.trim() || !message.trim()) {
       setError(
-        "Please enter your name, business name, best contact info, and your request or question."
+        "Please enter your name, business name, and what you'd like to ask, add, edit, or build."
       );
       return;
     }
@@ -163,18 +158,19 @@ export function InquiryFormSection({
       });
       const data = await res.json();
       if (!res.ok || !data.ok) {
-        throw new Error(data.error || "Could not submit your request.");
+        throw new Error(data.error || "Could not prepare your request.");
       }
 
       const refId = data.referenceId || "ATECH";
-      const summaryText = buildSummaryText(refId);
-      setFormattedSummary(summaryText);
+      const dmText = buildDmText(refId);
+      setFormattedDm(dmText);
       setSubmittedRef(refId);
+      await handleCopy(dmText);
     } catch (err) {
       setError(
         err instanceof Error
           ? err.message
-          : "Something went wrong. Please try submitting again."
+          : "Something went wrong. You can message our team member directly on Instagram DM."
       );
     } finally {
       setSubmitting(false);
@@ -188,20 +184,20 @@ export function InquiryFormSection({
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="grid gap-10 lg:grid-cols-12">
-          {/* Left Column: Direct Talk to Our Team Form */}
+          {/* Left Column: Structured Inquiry Form -> Instant Instagram DM Handoff */}
           <div className="lg:col-span-7">
             <span className="inline-flex items-center gap-1.5 rounded-full border border-[#0C0D10]/15 bg-white px-3 py-1 text-xs font-bold tracking-[0.14em] text-[#9A7410] uppercase">
               <MessageSquare className="h-3.5 w-3.5" />
               Talk to Our Team
             </span>
             <h2 className="mt-4 font-serif text-3xl font-bold text-[#0C0D10] sm:text-4xl">
-              Send Your Request, Preview Edits, or Question Directly to Our Team.
+              Send Your Request, Preview Edits, or Question Straight to Our Team
+              on Instagram DM.
             </h2>
             <p className="mt-2.5 text-sm leading-relaxed text-[#0C0D10]/70 sm:text-base">
-              Want to add or remove items on your preview site, start your very
-              first SME website from scratch, or ask about pricing and custom
-              features? Submit below and your query goes straight to our team
-              inbox.
+              Fill in your details below — we automatically format and copy your
+              full brief so you can paste &amp; send it directly to our team
+              member on Instagram DM in one tap.
             </p>
 
             {submittedRef ? (
@@ -212,15 +208,17 @@ export function InquiryFormSection({
                   </div>
                   <div>
                     <p className="text-xs font-bold tracking-wider text-emerald-700 uppercase">
-                      Delivered to Our Team • Ref {submittedRef}
+                      Ready to Send • Ref {submittedRef}
                     </p>
                     <h3 className="mt-1 font-serif text-2xl font-bold text-[#0C0D10]">
-                      Thanks, {name.trim()}! Your Message Has Been Sent.
+                      Your Message Is Ready for Our Team on Instagram DM!
                     </h3>
                     <p className="mt-1.5 text-sm text-[#0C0D10]/75">
-                      Our builders have received your details and will reply
-                      directly to <strong>{contactInfo.trim()}</strong>. Keep
-                      your reference summary below for your records.
+                      {copied
+                        ? "We've automatically copied your formatted request to your clipboard."
+                        : "Copy your formatted request below."}{" "}
+                      Tap the button below to open our team member&apos;s
+                      Instagram DM thread and paste it for the fastest reply.
                     </p>
                   </div>
                 </div>
@@ -228,11 +226,11 @@ export function InquiryFormSection({
                 <div className="mt-5 rounded-2xl border border-[#0C0D10]/10 bg-[#FAF7F2] p-4">
                   <div className="mb-2 flex items-center justify-between">
                     <span className="text-[11px] font-bold tracking-wider text-[#0C0D10]/60 uppercase">
-                      Your Sent Request Summary
+                      Formatted Message (Ready to Paste)
                     </span>
                     <button
                       type="button"
-                      onClick={() => handleCopy(formattedSummary)}
+                      onClick={() => handleCopy(formattedDm)}
                       className="inline-flex cursor-pointer items-center gap-1 rounded-full bg-white px-2.5 py-1 text-[11px] font-bold text-[#0C0D10] shadow-sm hover:bg-[#0C0D10] hover:text-[#E5BC41]"
                     >
                       {copied ? (
@@ -243,34 +241,45 @@ export function InquiryFormSection({
                       ) : (
                         <>
                           <Copy className="h-3 w-3" />
-                          Copy Summary
+                          Copy Text
                         </>
                       )}
                     </button>
                   </div>
                   <pre className="whitespace-pre-wrap font-sans text-xs leading-relaxed text-[#0C0D10]/85">
-                    {formattedSummary}
+                    {formattedDm}
                   </pre>
                 </div>
 
                 <div className="mt-5 flex flex-wrap items-center gap-3">
-                  <button
-                    type="button"
-                    onClick={() => handleCopy(formattedSummary)}
-                    className="inline-flex cursor-pointer items-center gap-2 rounded-full bg-[#0C0D10] px-6 py-3 text-xs font-bold text-[#E5BC41] transition hover:bg-[#1E212B]"
+                  <a
+                    href={ATECH_BRAND.contact.instagramDmUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 rounded-full bg-[#0C0D10] px-6 py-3 text-xs font-extrabold text-[#E5BC41] shadow-md transition hover:bg-[#1E212B]"
                   >
-                    <Copy className="h-3.5 w-3.5" />
-                    {copied ? "Summary Copied" : "Copy Request Summary"}
-                  </button>
+                    <InstagramIcon className="h-4 w-4" />
+                    Open Instagram DM Chat
+                    <ExternalLink className="h-3.5 w-3.5" />
+                  </a>
+                  <a
+                    href={ATECH_BRAND.contact.instagramProfileUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 rounded-full border border-[#0C0D10]/20 bg-[#FAF7F2] px-5 py-3 text-xs font-bold text-[#0C0D10] transition hover:border-[#0C0D10]"
+                  >
+                    Open Team Instagram
+                    <ExternalLink className="h-3.5 w-3.5" />
+                  </a>
                   <button
                     type="button"
                     onClick={() => {
                       setSubmittedRef(null);
                       setMessage("");
                     }}
-                    className="cursor-pointer rounded-full border border-[#0C0D10]/20 px-5 py-3 text-xs font-bold text-[#0C0D10]/80 hover:border-[#0C0D10] hover:text-[#0C0D10]"
+                    className="cursor-pointer rounded-full px-4 py-3 text-xs font-semibold text-[#0C0D10]/70 hover:text-[#0C0D10]"
                   >
-                    Send Another Request
+                    Edit Request
                   </button>
                 </div>
               </div>
@@ -279,7 +288,7 @@ export function InquiryFormSection({
                 onSubmit={handleSubmit}
                 className="mt-7 rounded-3xl border border-[#0C0D10]/12 bg-white p-6 shadow-[0_20px_50px_rgba(12,13,16,0.06)] sm:p-8"
               >
-                {/* Hidden Honeypot for Spam Protection */}
+                {/* Hidden Honeypot */}
                 <div className="hidden" aria-hidden="true">
                   <label htmlFor="atech-fax">Company Fax</label>
                   <input
@@ -435,15 +444,14 @@ export function InquiryFormSection({
                       htmlFor="atech-contact"
                       className="block text-xs font-bold text-[#0C0D10]/80"
                     >
-                      Best Way to Reach You (Email, Phone or WhatsApp) *
+                      Your Instagram Handle, Phone or Email (Optional)
                     </label>
                     <input
                       id="atech-contact"
                       type="text"
-                      required
                       value={contactInfo}
                       onChange={(e) => setContactInfo(e.target.value)}
-                      placeholder="owner@yourbakery.com or +61 4..."
+                      placeholder="@yourbakery or owner@shop.com"
                       className="mt-1.5 w-full rounded-xl border border-[#0C0D10]/15 bg-[#FAF7F2] px-3.5 py-2.5 text-sm text-[#0C0D10] outline-none transition focus:border-[#0C0D10] focus:bg-white"
                     />
                   </div>
@@ -557,45 +565,46 @@ export function InquiryFormSection({
                   >
                     <Send className="h-3.5 w-3.5" />
                     {submitting
-                      ? "Sending Securely to Our Team..."
-                      : "Send Directly to Our Team"}
+                      ? "Preparing Your DM..."
+                      : "Prepare & Send via Instagram DM"}
                   </button>
-                  <span className="inline-flex items-center gap-1.5 text-[11px] font-medium text-[#0C0D10]/60">
-                    <Lock className="h-3.5 w-3.5 text-emerald-600" />
-                    Private &amp; secure · {ATECH_BRAND.contact.responseSla}
+                  <span className="text-[11px] font-medium text-[#0C0D10]/60">
+                    {ATECH_BRAND.contact.responseSla}
                   </span>
                 </div>
               </form>
             )}
           </div>
 
-          {/* Right Column: Direct Team Desk Card + 3-Item Zero-Homework Onboarding */}
+          {/* Right Column: Direct Team Member Instagram DM Card + 3-Item Onboarding */}
           <div className="flex flex-col gap-6 lg:col-span-5">
-            {/* Direct Team Desk Card */}
+            {/* Direct Team Member Instagram DM Card */}
             <div className="rounded-3xl border border-[#E5BC41]/40 bg-[#0C0D10] p-6 text-[#FAF7F2] shadow-2xl sm:p-8">
               <div className="inline-flex items-center gap-2 rounded-full bg-[#E5BC41]/15 px-3 py-1 text-xs font-bold text-[#E5BC41]">
-                <Users className="h-3.5 w-3.5" />
-                Direct Builder Desk
+                <InstagramIcon className="h-3.5 w-3.5" />
+                Direct Team Member DM
               </div>
 
               <h3 className="mt-4 font-serif text-2xl font-bold text-[#FAF7F2]">
-                Talk Directly to the Team Building Your Website.
+                Prefer to Message Our Team Directly on Instagram?
               </h3>
               <p className="mt-2.5 text-sm leading-relaxed text-[#FAF7F2]/75">
-                No call centers, no confusing dashboards, and no chasing
-                freelancers. Submit your question, custom feature list, or
-                preview edits right here — and our builders will follow up
-                directly with you.
+                Skip long email threads. Message our client lead{" "}
+                <strong className="text-[#E5BC41]">
+                  {ATECH_BRAND.contact.leadName}
+                </strong>{" "}
+                directly on Instagram DM for preview edits, quick questions, or
+                menu photos — and our team handles the rest.
               </p>
 
               <div className="mt-5 space-y-3 rounded-2xl border border-white/10 bg-[#15171D] p-4 text-xs text-[#FAF7F2]/85">
                 <div className="flex items-center justify-between border-b border-white/10 pb-3">
                   <div>
                     <p className="font-bold text-[#FAF7F2]">
-                      Built by ATECH Client Team
+                      {ATECH_BRAND.contact.leadName} · Built by ATECH Team
                     </p>
                     <p className="text-[11px] text-[#E5BC41]">
-                      Australia • USA • UK • New Zealand • Canada
+                      Direct Instagram DM ({ATECH_BRAND.contact.instagramHandle})
                     </p>
                   </div>
                   <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-500/15 px-2.5 py-1 text-[10px] font-bold text-emerald-300">
@@ -613,10 +622,32 @@ export function InquiryFormSection({
                 <div className="flex items-start gap-2.5">
                   <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-emerald-400" />
                   <span>
-                    <strong>Zero Obligation:</strong> Ask a pricing question or
-                    request preview tweaks before committing to anything.
+                    <strong>Direct Builder Access:</strong> Talk straight to the
+                    team building your site — no ticket queues.
                   </span>
                 </div>
+              </div>
+
+              <div className="mt-5 flex flex-col gap-2.5">
+                <a
+                  href={ATECH_BRAND.contact.instagramDmUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#E5BC41] px-5 py-3.5 text-xs font-extrabold text-[#0C0D10] transition hover:bg-[#F4D05C]"
+                >
+                  <InstagramIcon className="h-4 w-4" />
+                  Open Direct Instagram DM Chat
+                  <ExternalLink className="h-3.5 w-3.5" />
+                </a>
+                <a
+                  href={ATECH_BRAND.contact.instagramProfileUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex w-full items-center justify-center gap-2 rounded-full border border-white/15 bg-[#15171D] px-5 py-3 text-xs font-bold text-[#FAF7F2] transition hover:border-[#E5BC41] hover:text-[#E5BC41]"
+                >
+                  Message Team Member ({ATECH_BRAND.contact.instagramHandle})
+                  <ExternalLink className="h-3.5 w-3.5" />
+                </a>
               </div>
             </div>
 
@@ -648,7 +679,7 @@ export function InquiryFormSection({
                   <Sparkles className="mt-0.5 h-4 w-4 shrink-0 text-[#9A7410]" />
                   <span>
                     <strong>Any Features or Edits You Want:</strong> Tick them
-                    in the form and we build &amp; launch it fast.
+                    in the form and DM us — we launch it fast.
                   </span>
                 </li>
               </ul>

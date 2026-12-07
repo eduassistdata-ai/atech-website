@@ -12,6 +12,7 @@ import {
 import { ATECH_BRAND, FAQS, WORK_SAMPLES } from "@/data/atech";
 import { scrollToSection } from "@/lib/scroll";
 import { AtechLogo } from "./AtechLogo";
+import { InstagramIcon } from "./Icons";
 
 export function FaqAndFooter() {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
@@ -85,13 +86,15 @@ export function FaqAndFooter() {
                 Talk to Our Team
                 <ArrowRight className="h-4 w-4" />
               </button>
-              <button
-                type="button"
-                onClick={() => scrollToSection("start-from-zero")}
-                className="inline-flex cursor-pointer items-center gap-2 rounded-full border border-white/20 bg-[#15171D] px-6 py-3 text-xs font-bold text-[#FAF7F2] transition hover:border-[#E5BC41] hover:text-[#E5BC41]"
+              <a
+                href={ATECH_BRAND.contact.instagramDmUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-[#15171D] px-6 py-3 text-xs font-bold text-[#FAF7F2] transition hover:border-[#E5BC41] hover:text-[#E5BC41]"
               >
-                Explore SME Blueprints
-              </button>
+                <InstagramIcon className="h-4 w-4 text-[#E5BC41]" />
+                DM Team on Instagram
+              </a>
             </div>
           </div>
         </div>
@@ -151,10 +154,21 @@ export function FaqAndFooter() {
               </h4>
               <ul className="mt-3 space-y-2.5 text-xs">
                 <li>
+                  <a
+                    href={ATECH_BRAND.contact.instagramDmUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 font-semibold text-[#FAF7F2] hover:text-[#E5BC41]"
+                  >
+                    <InstagramIcon className="h-3.5 w-3.5 text-[#E5BC41]" />
+                    Direct Instagram DM (Team Member)
+                  </a>
+                </li>
+                <li>
                   <button
                     type="button"
                     onClick={() => scrollToSection("contact-form")}
-                    className="inline-flex cursor-pointer items-center gap-2 font-semibold text-[#FAF7F2] hover:text-[#E5BC41]"
+                    className="inline-flex cursor-pointer items-center gap-2 font-semibold text-[#FAF7F2]/80 hover:text-[#E5BC41]"
                   >
                     <MessageSquare className="h-3.5 w-3.5 text-[#E5BC41]" />
                     Talk to Our Team / Request Edits

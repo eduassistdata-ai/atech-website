@@ -1,8 +1,9 @@
 "use client";
 
-import { ArrowRight, Globe2, MessageSquare, Sparkles, Users } from "lucide-react";
+import { ArrowRight, Globe2, Sparkles, Users } from "lucide-react";
 import { ATECH_BRAND, PROCESS_STEPS, TEAM_MEMBERS } from "@/data/atech";
 import { scrollToSection } from "@/lib/scroll";
+import { InstagramIcon } from "./Icons";
 
 export function TeamAndProcessSection() {
   return (
@@ -58,14 +59,15 @@ export function TeamAndProcessSection() {
                 and SEO/GEO growth specialists.
               </p>
             </div>
-            <button
-              type="button"
-              onClick={() => scrollToSection("contact-form")}
-              className="inline-flex shrink-0 cursor-pointer items-center gap-2 self-start rounded-full border border-[#E5BC41]/40 bg-[#171920] px-5 py-2.5 text-xs font-bold text-[#E5BC41] transition hover:bg-[#E5BC41] hover:text-[#0C0D10] md:self-auto"
+            <a
+              href={ATECH_BRAND.contact.instagramDmUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex shrink-0 items-center gap-2 self-start rounded-full border border-[#E5BC41]/40 bg-[#171920] px-5 py-2.5 text-xs font-bold text-[#E5BC41] transition hover:bg-[#E5BC41] hover:text-[#0C0D10] md:self-auto"
             >
-              <MessageSquare className="h-4 w-4" />
-              Talk to Our Team
-            </button>
+              <InstagramIcon className="h-4 w-4" />
+              DM Our Team Member on Instagram
+            </a>
           </div>
 
           <div className="mt-8 grid gap-6 lg:grid-cols-3">

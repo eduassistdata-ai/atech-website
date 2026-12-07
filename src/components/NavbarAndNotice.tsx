@@ -2,9 +2,11 @@
 
 import { useEffect, useState } from "react";
 import { Menu, X, MessageSquare, Sparkles, ArrowRight } from "lucide-react";
+import { ATECH_BRAND } from "@/data/atech";
 import { scrollToSection, scrollToTop } from "@/lib/scroll";
 import { AtechLogo } from "./AtechLogo";
 import { ClientBannerText } from "./ClientGreeting";
+import { InstagramIcon } from "./Icons";
 
 const NAV_LINKS = [
   { id: "work-samples", label: "Work" },
@@ -87,13 +89,15 @@ export function NavbarAndNotice() {
           </nav>
 
           <div className="hidden items-center gap-2 lg:flex">
-            <button
-              type="button"
-              onClick={() => scrollToSection("pricing")}
-              className="inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-white/15 bg-[#15171D] px-3.5 py-2 text-xs font-semibold text-[#FAF7F2] transition hover:border-[#E5BC41]/60 hover:text-[#E5BC41]"
+            <a
+              href={ATECH_BRAND.contact.instagramDmUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-[#15171D] px-3.5 py-2 text-xs font-semibold text-[#FAF7F2] transition hover:border-[#E5BC41]/60 hover:text-[#E5BC41]"
             >
-              View Pricing
-            </button>
+              <InstagramIcon className="h-3.5 w-3.5 text-[#E5BC41]" />
+              DM Team
+            </a>
             <button
               type="button"
               onClick={() => scrollToSection("contact-form")}
@@ -143,16 +147,15 @@ export function NavbarAndNotice() {
                   <MessageSquare className="h-3.5 w-3.5" />
                   Talk to Our Team
                 </button>
-                <button
-                  type="button"
-                  onClick={() => {
-                    setMobileOpen(false);
-                    scrollToSection("pricing");
-                  }}
-                  className="inline-flex cursor-pointer items-center justify-center gap-1.5 rounded-full border border-[#E5BC41]/40 bg-[#1B1E26] px-4 py-2.5 text-xs font-semibold text-[#E5BC41]"
+                <a
+                  href={ATECH_BRAND.contact.instagramDmUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center justify-center gap-1.5 rounded-full border border-[#E5BC41]/40 bg-[#1B1E26] px-4 py-2.5 text-xs font-semibold text-[#E5BC41]"
                 >
-                  View SME Pricing
-                </button>
+                  <InstagramIcon className="h-3.5 w-3.5" />
+                  DM Team on Instagram
+                </a>
               </div>
             </div>
           </div>
