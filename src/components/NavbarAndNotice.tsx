@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Link from "next/link";
 import { Menu, X, MessageSquare, Sparkles, ArrowRight } from "lucide-react";
 import { ATECH_BRAND } from "@/data/atech";
 import { scrollToSection, scrollToTop } from "@/lib/scroll";
@@ -81,11 +82,17 @@ export function NavbarAndNotice() {
                 key={link.id}
                 type="button"
                 onClick={() => scrollToSection(link.id)}
-                className="cursor-pointer rounded-full px-3.5 py-1.5 text-xs font-semibold text-[#FAF7F2]/80 transition hover:bg-white/8 hover:text-[#E5BC41]"
+                className="cursor-pointer rounded-full px-3 py-1.5 text-xs font-semibold text-[#FAF7F2]/80 transition hover:bg-white/8 hover:text-[#E5BC41]"
               >
                 {link.label}
               </button>
             ))}
+            <Link
+              href="/blog"
+              className="rounded-full px-3 py-1.5 text-xs font-bold text-[#E5BC41] transition hover:bg-white/8"
+            >
+              Guides (300)
+            </Link>
           </nav>
 
           <div className="hidden items-center gap-2 lg:flex">
@@ -135,6 +142,13 @@ export function NavbarAndNotice() {
                   {link.label}
                 </button>
               ))}
+              <Link
+                href="/blog"
+                onClick={() => setMobileOpen(false)}
+                className="rounded-xl px-3.5 py-2.5 text-left text-sm font-bold text-[#E5BC41] hover:bg-white/5"
+              >
+                SME Growth Guides (300)
+              </Link>
               <div className="mt-3 grid grid-cols-1 gap-2 sm:grid-cols-2">
                 <button
                   type="button"

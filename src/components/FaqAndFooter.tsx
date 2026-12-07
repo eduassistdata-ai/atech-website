@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 import {
   ArrowRight,
   ChevronDown,
@@ -135,6 +136,11 @@ export function FaqAndFooter() {
                     </a>
                   </li>
                 ))}
+                <li>
+                  <Link href="/blog" className="font-semibold text-[#E5BC41] hover:underline">
+                    300 E-E-A-T Bakery &amp; SME Guides (/blog)
+                  </Link>
+                </li>
                 <li>
                   <a href="/llms.txt" className="hover:text-[#E5BC41]">
                     llms.txt (AI Search Profile)
